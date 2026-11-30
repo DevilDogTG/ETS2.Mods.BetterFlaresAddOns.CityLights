@@ -10,8 +10,8 @@ light_source : bus_noflare
 	range: 48.0
 	cut_range: 16
 
-	inner_angle: 5.0
-	outer_angle: 130.0
+	inner_angle: 100.0
+	outer_angle: 170.0
 
 	forward_distance: false
 }

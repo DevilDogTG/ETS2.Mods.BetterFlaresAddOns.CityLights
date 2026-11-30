@@ -1,0 +1,17 @@
+SiiNunit
+{
+light_source : tunnel.light.3lane.hw1
+{
+	setup: lumen_hue_saturation
+	ambient_color: (0.1, 40, 80)
+	diffuse_color: (2600, 45, 55)
+	specular_color: (2600, 45, 55)
+
+	range: 45.0
+	cut_range: 15.0
+	inner_angle: 20.0
+	outer_angle: 130.0
+
+  always_on: true
+}
+}

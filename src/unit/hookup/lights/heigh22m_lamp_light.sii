@@ -9,7 +9,7 @@ light_source : heigh22m.lamp.light
 
 	range: 69
 	cut_range: 23
-	inner_angle: 5.0
+	inner_angle: 10.0
 	outer_angle: 130.0
 
 	dir_type: all

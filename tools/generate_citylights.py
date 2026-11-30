@@ -15,11 +15,16 @@ Module `env` (ADR-0002): base files under `unit/hookup` that no BF pack ships ge
 flare whose vanilla sprite BF replaces elsewhere (table learned from BF at build time: base model -> BF
 model + scaling). Lights and flares BF has no precedent for stay vanilla.
 
+Floors (ADR-0003): a unit's `range`, `cut_range`, `inner_angle` and `outer_angle` are never below the base game's.
+
+Module `lamp_models` (ADR-0003, tools/lamp_models.py): patched `.pmg` copies of lamp models - a flare on lamps
+that have none, and no lamp variant darker than the base model.
+
 ETS2 replaces whole files, so an output file carries every BF value; lines are edited in place (value
 token only) and line endings stay BF's. A file equal to its source is not written. Re-run after every game
 or Better Flares update.
 
-    python tools/generate_citylights.py                   # regenerate src/unit/hookup
+    python tools/generate_citylights.py                   # regenerate src/unit/hookup and the lamp models
     python tools/generate_citylights.py --neutral --out <dir>   # identity run: must equal BF byte-for-byte
 """
 from __future__ import annotations
@@ -38,6 +43,10 @@ OWNED_DIR = "unit/hookup"            # every generated file lives under src/unit
 sys.path.insert(0, str(Path.home() / ".agent-brains/profiles/scs-mod-developer/skills/megapack/scripts"))
 from megapack import base_dir, ref_exists, reference_root, repo_game  # noqa: E402
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import lamp_models  # noqa: E402
+from pmg import PmgError as pmg_error  # noqa: E402
+
 GAME = "ets2"
 BASE_VERSION = "1.62"
 BF_VERSION = "4.9.1"
@@ -51,11 +60,18 @@ BF_PACKS = (BF_ROOT / "bf_base_v4.9.1", BF_CL)
 # ambient    ambient_color first component, same rule. None = BF's (BF keeps ambient at ~0.1 x base).
 # restore    re-add the units BF's pre-1.62 copies drop.
 # env        BF sprites on base env flares BF leaves vanilla (module `env`).
-LEVERS = dict(intensity=1.0, ambient=None, restore=True, env=True)
-NEUTRAL = dict(intensity=None, ambient=None, restore=False, env=False)
+# reach      range / cut_range := max(BF, base game): no light reaches less far than in the base game.
+# cone       inner_angle / outer_angle := max(BF, base game): BF narrows the inner cone (mostly to 5 degrees),
+#            which dims the pool away from the lamp's axis at equal intensity.
+# lamps      patched lamp models: a flare on lamps that have none, and no lamp variant darker than the
+#            base model (module `lamp_models`).
+LEVERS = dict(intensity=1.0, ambient=None, restore=True, env=True, reach=True, cone=True, lamps=True)
+NEUTRAL = dict(intensity=None, ambient=None, restore=False, env=False, reach=False, cone=False, lamps=False)
 # ---------------------------------------------------------------------------------------------------------
 
 INTENSITY_KEYS = ("diffuse_color", "specular_color")
+REACH_KEYS = ("range", "cut_range")
+CONE_KEYS = ("inner_angle", "outer_angle")
 SIBLING_SUFFIX = ".always"
 TWIN_MAX_KEYS = 1                             # restored unit with no .always sibling: BF's edits from a 1-key twin
 SPRITE_KEYS = ("model", "default_scale", "scale_factor", "scaling_start_distance", "scaling_end_distance")
@@ -148,6 +164,22 @@ def raise_intensity(block: str, key: str, factor: float, vanilla: str) -> tuple[
         token = van[1].group() if factor == 1.0 else fmt(target)
         return old[:cur[1].start()] + token + old[cur[1].end():]
     return set_key(block, key, edit), changed
+
+
+def floor_keys(levers: dict) -> tuple[str, ...]:
+    return (REACH_KEYS if levers["reach"] else ()) + (CONE_KEYS if levers["cone"] else ())
+
+
+def apply_floors(block: str, levers: dict, have: dict, vanilla: dict, report: Counter) -> tuple[str, bool]:
+    """Reach and cone keys := max(current, base game's), each only where both blocks carry the key."""
+    changed = False
+    for key in floor_keys(levers):
+        if key in have and key in vanilla:
+            block, c = raise_intensity(block, key, 1.0, vanilla[key][0])
+            if c:
+                report[f"{key} raised to the base game's"] += 1
+                changed = True
+    return block, changed
 
 
 def newline_of(text: str) -> str:
@@ -304,11 +336,14 @@ def generate(levers: dict, report: Counter, notes: list[str]) -> dict[str, tuple
                 notes.append(f"kept BF (no base twin): {u.name}  [{rel}]")
                 continue
             uv, vv = u.values(), van.values()
+            block, floored = apply_floors(u.text, levers, uv, vv, report)   # reach / cone: whatever the setup
             if uv.get("setup") != vv.get("setup"):
                 report["BF lights with another setup (kept BF)"] += 1
                 notes.append(f"kept BF (setup {vv.get('setup')} -> {uv.get('setup')}): {u.name}  [{rel}]")
+                if floored:
+                    text = text[:u.start] + block + text[u.end:]
                 continue
-            block, changed = u.text, False
+            changed = False
             for key, factor in [(k, levers["intensity"]) for k in INTENSITY_KEYS] + [("ambient_color", levers["ambient"])]:
                 if factor is None or key not in uv or key not in vv:
                     continue
@@ -316,9 +351,10 @@ def generate(levers: dict, report: Counter, notes: list[str]) -> dict[str, tuple
                 changed |= c
             if changed:
                 report["BF lights raised"] += 1
-                text = text[:u.start] + block + text[u.end:]
             else:
                 report["BF lights already at target"] += 1
+            if changed or floored:
+                text = text[:u.start] + block + text[u.end:]
 
         # 2. units BF's copy drops, appended in base order before the file's closing brace
         if levers["restore"]:
@@ -351,6 +387,7 @@ def generate(levers: dict, report: Counter, notes: list[str]) -> dict[str, tuple
                     for key, factor in [(k, levers["intensity"]) for k in INTENSITY_KEYS] + [("ambient_color", levers["ambient"])]:
                         if factor is not None and key in merged and key in vv and merged.get("setup") == vv.get("setup"):
                             block, _ = raise_intensity(block, key, factor, vv[key][0])
+                    block, _ = apply_floors(block, levers, merged, vv, report)
                 if not block.endswith(("\n", "\r")):
                     block += nl
                 added.append(block)
@@ -391,6 +428,29 @@ def check_models(files: dict[str, tuple[str, Path]], notes: list[str]) -> None:
         fail("model paths resolve in neither the base game nor Better Flares:\n  " + "\n  ".join(sorted(missing)))
 
 
+def unit_layers(files: dict[str, tuple[str, Path]]) -> tuple[dict, dict]:
+    """(units the game will see, the base game's alone), name -> lamp_models.Unit. The highest file at a path
+    replaces the lower ones whole: base game < BF Base < BF City Lights < this mod's generated files."""
+    base = base_dir(reference_root(GAME), BASE_VERSION)
+    texts = {f.relative_to(base).as_posix(): read(f) for f in sorted((base / OWNED_DIR).rglob("*.sii"))}
+    vanilla = {u.name: lamp_models.Unit(u.cls, u.values()) for text in texts.values() for u in units(text)}
+    for pack in BF_PACKS:
+        for f in sorted((pack / OWNED_DIR).rglob("*.sii")):
+            texts[f.relative_to(pack).as_posix()] = read(f)
+    for rel, (text, _source) in files.items():
+        texts[rel] = text
+    seen = {u.name: lamp_models.Unit(u.cls, u.values()) for text in texts.values() for u in units(text)}
+    return seen, vanilla
+
+
+def generate_models(files: dict[str, tuple[str, Path]], report: Counter, notes: list[str]) -> dict[str, tuple[bytes, Path]]:
+    seen, vanilla = unit_layers(files)
+    try:
+        return lamp_models.generate(base_dir(reference_root(GAME), BASE_VERSION), BF_CL, seen, vanilla, report, notes)
+    except (ValueError, pmg_error) as e:
+        fail(str(e))
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--neutral", action="store_true", help="identity run: levers off, every file emitted")
@@ -401,23 +461,30 @@ def main() -> None:
         ap.error("--neutral needs --out (never overwrite src/ with BF's own files)")
 
     report, notes = Counter(), []
-    files = generate(NEUTRAL if args.neutral else LEVERS, report, notes)
+    levers = NEUTRAL if args.neutral else LEVERS
+    files = generate(levers, report, notes)
     check_models(files, notes)
+    models = generate_models(files, report, notes) if levers["lamps"] else {}
 
     target = args.out or OUT_ROOT
     owned = target / OWNED_DIR
-    if owned.exists():
-        shutil.rmtree(owned)
+    for folder in [owned] + [target / d for d in lamp_models.LAMP_DIRS]:
+        if folder.exists():
+            shutil.rmtree(folder)
     written = 0
     for rel, (text, source) in sorted(files.items()):
         if not args.neutral and text == read(source):
             continue
         write(target / rel, text)
         written += 1
+    for rel, (data, _source) in sorted(models.items()):
+        (target / rel).parent.mkdir(parents=True, exist_ok=True)
+        (target / rel).write_bytes(data)
 
     for k, v in report.items():
         print(f"{v:5d}  {k}")
     print(f"{written:5d}  files written to {owned}")
+    print(f"{len(models):5d}  lamp models written under {target}")
     if args.notes:
         print("\n".join(notes))
 

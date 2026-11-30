@@ -9,7 +9,7 @@ light_source : heigh25m.no.flare
 
 	range: 78.0
 	cut_range: 26.0
-	inner_angle: 5.0
+	inner_angle: 40.0
 	outer_angle: 130.0
 }
 }

@@ -1,0 +1,15 @@
+SiiNunit
+{
+light_source : heigh3m.no.flare
+{
+	setup: lumen_hue_saturation
+	ambient_color: (0.1, 40, 80)
+	diffuse_color: (600, 45, 55)
+	specular_color: (600, 45, 55)
+
+	range: 12
+	cut_range: 4
+	inner_angle: 50.0
+	outer_angle: 130.0
+}
+}

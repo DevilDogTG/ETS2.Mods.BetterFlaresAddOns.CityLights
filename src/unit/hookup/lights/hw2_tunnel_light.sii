@@ -7,7 +7,7 @@ light_source : hw2.tun.light
 	specular_color: (63700, 36, 82)
 
 	type: point
-	range: 12
+	range: 13
   
   always_on: true
 }

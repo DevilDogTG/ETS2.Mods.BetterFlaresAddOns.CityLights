@@ -9,7 +9,7 @@ light_source : light.spot.n.fadelong.5m.deg130
 
 	range: 10
 
-	inner_angle: 5.0
+	inner_angle: 10.0
 	outer_angle: 130.0
 
 
@@ -29,7 +29,7 @@ light_source : light.spot.n.fadelong.10m.deg130
 
 	range: 10
 
-	inner_angle: 5.0
+	inner_angle: 10.0
 	outer_angle: 130.0
 }
 
@@ -42,7 +42,7 @@ light_source : light.spot.n.fadelong.15m.deg130
 
 	range: 15
 
-	inner_angle: 5.0
+	inner_angle: 10.0
 	outer_angle: 130.0
 }
 
@@ -55,7 +55,7 @@ light_source : light.spot.n.fadelong.30m.deg130
 
 	range: 30
 
-	inner_angle: 5.0
+	inner_angle: 10.0
 	outer_angle: 130.0
 }
 
@@ -68,7 +68,7 @@ light_source : light.spot.n.fadelong.50m.deg130
 
 	range: 50
 
-	inner_angle: 5.0
+	inner_angle: 10.0
 	outer_angle: 130.0
 }
 }

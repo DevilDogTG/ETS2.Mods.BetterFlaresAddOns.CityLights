@@ -49,7 +49,7 @@ light_source : light.b.5m
 
 	range: 18
 	cut_range: 6
-	inner_angle: 5.0
+	inner_angle: 60.0
 	outer_angle: 130.0
 
 	dir_type: all
@@ -69,7 +69,7 @@ light_source : light.b.6m
 
 	range: 21
 	cut_range: 7.0
-	inner_angle: 5.0
+	inner_angle: 60.0
 	outer_angle: 130.0
 
 	dir_type: all
@@ -89,7 +89,7 @@ light_source : light.b.7m
 
 	range: 24
 	cut_range: 8
-	inner_angle: 5.0
+	inner_angle: 60.0
 	outer_angle: 130.0
 
 	dir_type: all
@@ -109,7 +109,7 @@ light_source : light.b.9m
 
 	range: 30
 	cut_range: 10
-	inner_angle: 5.0
+	inner_angle: 60.0
 	outer_angle: 130.0
 
 	dir_type: all
@@ -129,7 +129,7 @@ light_source : light.b.11m
 
 	range: 36
 	cut_range: 12
-	inner_angle: 5.0
+	inner_angle: 60.0
 	outer_angle: 130.0
 
 	dir_type: all
@@ -149,7 +149,7 @@ light_source : light.b.13m
 
 	range: 42
 	cut_range: 14
-	inner_angle: 5.0
+	inner_angle: 60.0
 	outer_angle: 130.0
 
 	dir_type: all
@@ -169,7 +169,7 @@ light_source : light.b.15m
 
 	range: 48
 	cut_range: 16
-	inner_angle: 5.0
+	inner_angle: 60.0
 	outer_angle: 130.0
 
 	dir_type: all
@@ -189,7 +189,7 @@ light_source : light.b.17m
 
 	range: 54
 	cut_range: 18
-	inner_angle: 5.0
+	inner_angle: 60.0
 	outer_angle: 130.0
 
 	dir_type: all
@@ -209,7 +209,7 @@ light_source : light.b.20m
 
 	range: 63
 	cut_range: 21
-	inner_angle: 5.0
+	inner_angle: 60.0
 	outer_angle: 130.0
 
 	dir_type: all
@@ -229,7 +229,7 @@ light_source : light.b.25m
 
 	range: 78
 	cut_range: 26
-	inner_angle: 5.0
+	inner_angle: 60.0
 	outer_angle: 130.0
   
 	dir_type: all
@@ -249,7 +249,7 @@ light_source : light.b.110m
 
 	range: 333
 	cut_range: 111
-	inner_angle: 5.0
+	inner_angle: 60.0
 	outer_angle: 130.0
   
 	dir_type: all

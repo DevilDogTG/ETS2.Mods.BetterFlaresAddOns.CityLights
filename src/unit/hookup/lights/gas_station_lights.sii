@@ -9,8 +9,8 @@ light_source : gas.st.lamp.n.5m
 
 	range: 18
 	cut_range: 6
-	inner_angle: 5.0
-	outer_angle: 130.0
+	inner_angle: 80.0
+	outer_angle: 140.0
 }
 
 light_source : gas.st.lamp.n.6m
@@ -22,8 +22,8 @@ light_source : gas.st.lamp.n.6m
 
 	range: 21
 	cut_range: 7
-	inner_angle: 5.0
-	outer_angle: 130.0
+	inner_angle: 80.0
+	outer_angle: 140.0
 }
 
 light_source : gas.st.fill.n.15m

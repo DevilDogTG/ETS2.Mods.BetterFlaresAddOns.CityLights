@@ -7,10 +7,10 @@ light_source : heigh8m.lamp.light
 	diffuse_color: (5100, 45, 55)
 	specular_color: (5100, 45, 55)
 
-	range: 27.0
-	cut_range: 9.0
+	range: 43.0
+	cut_range: 14.0
 	inner_angle: 5.0
-	outer_angle: 130.0
+	outer_angle: 140.0
 
 	cut_direction: vertical
 

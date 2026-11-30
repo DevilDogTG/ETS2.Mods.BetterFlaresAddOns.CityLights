@@ -1,0 +1,22 @@
+SiiNunit
+{
+light_source : lamp.gas.spot.light
+{
+	setup: lumen_hue_saturation
+	ambient_color: (0.1, 40, 80)
+	diffuse_color: (1200, 45, 55)
+	specular_color: (1200, 45, 55)
+
+	range: 24
+	cut_range: 8
+	inner_angle: 30
+	outer_angle: 150
+
+	dir_type: all
+	model: "/model/flare/lamp_4k.pmd"
+	scaling_start_distance: 0
+	scaling_end_distance: 60
+	scale_factor: 1.6
+ 	default_scale: 9
+}
+}

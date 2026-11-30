@@ -9,7 +9,7 @@ light_source : heigh19m.lamp.light
 
 	range: 60.0
 	cut_range: 20.0
-	inner_angle: 5.0
+	inner_angle: 70.0
 	outer_angle: 130.0
 
 	dir_type: all

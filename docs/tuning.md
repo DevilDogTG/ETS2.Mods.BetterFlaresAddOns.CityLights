@@ -3,7 +3,7 @@
 Levers live at the top of `tools/generate_citylights.py` (`LEVERS`). One lever group per test build; each round is
 logged here with its values and the in-game verdict. At release this becomes the Tx table of released values.
 
-Released: **1.0.0** ships the T3 values (dev.3, all three rounds passed).
+Released: **1.0.0** ships the T3 values (dev.3, all three rounds passed). In test: **1.1.0-dev.1** (T4).
 
 | Round | Build | Lever group | Values | What to check | Verdict |
 |---|---|---|---|---|---|
@@ -11,6 +11,16 @@ Released: **1.0.0** ships the T3 values (dev.3, all three rounds passed).
 
 | T2 | 1.0.0-dev.2 | env sprites + BF Base restore | `env` on (BF sprite table on untouched env flares), restore widened to BF Base; T1 levers unchanged | Photographer camera flash, plane / obstruction lights, green lamps, roadwork orange blinkers; restored fills from T1 (København depot, garage) | **Pass** (2026-11-21, checked on dev.3, which carries T2 unchanged). Lit: lighthouse `flare.model.plane.blink` (blinks); `flare.model.green` on the Þórshöfn statue, both lake/harbour steamers and both military ships; restored fills in the København underground depot, Helsinki bus station, Eindhoven museum and a player garage. Not seen: photographer flash (crowd movers and Special Transport cutscenes only) and jet flyover plane lights (mover). `orange.blink2-5` are on no 1.62 model, log check only |
 | T3 | 1.0.0-dev.3 | `tr_light_flares.sii` restore | restore covers BF Base's `tr_light_flares.sii` (TrafficLights deprecated); twin rule; T2 levers unchanged | T2's points still open; `flare.traffic.white.rh` is used by no 1.62 model (scan 2026-11-21: only `white.r`, 8 tram signals), so it is a log check only; normal and tram traffic lights unchanged | **Pass** (2026-11-21). Two night runs with the console camera, dev.3 only; log clean (no light, flare, hookup or model warnings). Street lamps lit; one traffic signal seen lit from a distance; tram signals not visited |
+| T4 | 1.1.0-dev.1 | lamp models + floors | `lamps` on (flares on bare lamps, light parity), `reach` on, `cone` on; T3 levers unchanged | The Iberian motorway stretch of the report (`lamp_02_ibe`: flare on every lamp); a T-shape parity lamp; a gas station and a junction (cone: pool as wide as vanilla); a lamp Better Flares re-hooks, e.g. `lamp_01_ger` (cone on an already bright lamp: too bright?); log clean (no hookup / model warnings). Spots: plan report `t4-test-spots.md` | open |
+
+## Effect of T4 (generator report, 2026-11-30)
+- 111 lamp models written (74 from base-game models, 37 from Better Flares copies, 5.7 MB): 211 flare locators on
+  160 bare variants (107 `flare.street.lamp.y`, 104 `.n`); 26 variants in 16 model files (one LOD file included) raised to
+  the base model's light. Left bare: `lamp_10_poc`, `lamp_small_05_gr`, `lamp_small_06_gr` (fill / omni lights only).
+- Not judged: 5 Better Flares copies lack a variant of the 1.62 model (`lamp_03_ibe` white, `lamp_04_at` yellow,
+  `lamp_t_shape_04_at` yellow, `lamp_fin_06` / `lamp_fin_07` white); curve model `lamp_02_hr_blkw`.
+- Floors: `range` raised on 42 units, `cut_range` on 19, `inner_angle` on 244, `outer_angle` on 124.
+- 124 unit files shipped (95 in 1.0.0); neutral run 157 files identical to Better Flares, no model written.
 
 ## Effect of T3 (generator report, 2026-11-19)
 - BF Base `tr_light_flares.sii`: `flare.traffic.white.rh` restored, BF-styled from twin `flare.traffic.white.r`

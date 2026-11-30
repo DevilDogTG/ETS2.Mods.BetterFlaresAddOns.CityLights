@@ -7,9 +7,9 @@ light_source : heigh28m.no.flare
 	diffuse_color: (8000, 45, 55)
 	specular_color: (8000, 45, 55)
 
-	range: 87.0
+	range: 90.0
 	cut_range: 29.0
-	inner_angle: 5.0
+	inner_angle: 10.0
 	outer_angle: 130.0
 }
 }
