@@ -9,8 +9,8 @@ light_source : street.lamp.y.3m
 
 	range: 12
 	cut_range: 4
-	inner_angle: 5.0
-	outer_angle: 130.0
+	inner_angle: 40.0
+	outer_angle: 140.0
 
 	dir_type: all
 	model: "/model/flare/lamp_4k.pmd"
@@ -51,8 +51,8 @@ light_source : street.lamp.y.5m
 
 	range: 18
 	cut_range: 6
-	inner_angle: 5.0
-	outer_angle: 130.0
+	inner_angle: 40.0
+	outer_angle: 140.0
 
 	dir_type: all
 	model: "/model/flare/lamp_4k.pmd"
@@ -71,8 +71,8 @@ light_source : street.lamp.y.6m
 
 	range: 21
 	cut_range: 7
-	inner_angle: 5.0
-	outer_angle: 130.0
+	inner_angle: 40.0
+	outer_angle: 140.0
 
 	dir_type: all
 	model: "/model/flare/lamp_4k.pmd"
@@ -91,8 +91,8 @@ light_source : street.lamp.y.6.5m.angled20
 
 	range: 21
 	cut_range: 7
-	inner_angle: 5.0
-	outer_angle: 130.0
+	inner_angle: 40.0
+	outer_angle: 140.0
 
 	cut_direction: vertical	
 	
@@ -113,8 +113,8 @@ light_source : street.lamp.y.7m
 
 	range: 24
 	cut_range: 8
-	inner_angle: 5.0
-	outer_angle: 130.0
+	inner_angle: 40.0
+	outer_angle: 140.0
 	
 	cut_direction: vertical
 	dir_type: all
@@ -134,8 +134,8 @@ light_source : street.lamp.y.8m
 
 	range: 27
 	cut_range: 9
-	inner_angle: 5.0
-	outer_angle: 130.0
+	inner_angle: 40.0
+	outer_angle: 140.0
 
     cut_direction: vertical
 	dir_type: all
@@ -155,7 +155,7 @@ light_source : street.lamp.y.8m.angled15
 
 	range: 45
 	cut_range: 15
-	inner_angle: 5.0
+	inner_angle: 20.0
 	outer_angle: 130.0
 
     cut_direction: vertical
@@ -176,8 +176,8 @@ light_source : street.lamp.y.9m
 
 	range: 30
 	cut_range: 10
-	inner_angle: 5.0
-	outer_angle: 130.0
+	inner_angle: 40.0
+	outer_angle: 140.0
 
 	cut_direction: vertical		
 	dir_type: all
@@ -197,8 +197,8 @@ light_source : street.lamp.y.9m.half
 
 	range: 30
 	cut_range: 10
-	inner_angle: 5.0
-	outer_angle: 130.0
+	inner_angle: 40.0
+	outer_angle: 140.0
 
 	cut_direction: vertical		
 	dir_type: all
@@ -218,8 +218,8 @@ light_source : street.lamp.y.9m.angled15
 
 	range: 51
 	cut_range: 17
-	inner_angle: 5.0
-	outer_angle: 130.0
+	inner_angle: 20.0
+	outer_angle: 140.0
 
 	cut_direction: vertical		
 	dir_type: all
@@ -239,8 +239,8 @@ light_source : street.lamp.y.10m
 
 	range: 33
 	cut_range: 11
-	inner_angle: 5.0
-	outer_angle: 130.0
+	inner_angle: 60.0
+	outer_angle: 140.0
 
 	cut_direction: vertical	
 	
@@ -261,8 +261,8 @@ light_source : street.lamp.y.10m.half
 
 	range: 33
 	cut_range: 11
-	inner_angle: 5.0
-	outer_angle: 130.0
+	inner_angle: 60.0
+	outer_angle: 140.0
 
 	cut_direction: vertical	
 	
@@ -283,7 +283,7 @@ light_source : street.lamp.y.10m.angled15
 
 	range: 33
 	cut_range: 11
-	inner_angle: 5.0
+	inner_angle: 20.0
 	outer_angle: 130.0
 
 	cut_direction: vertical	
@@ -305,8 +305,8 @@ light_source : street.lamp.y.10.5m
 
 	range: 35
 	cut_range: 11.5
-	inner_angle: 5.0
-	outer_angle: 130.0
+	inner_angle: 60
+	outer_angle: 140.0
 
 	cut_direction: vertical	
 	
@@ -327,8 +327,8 @@ light_source : street.lamp.y.10.5m.angled15
 
 	range: 35
 	cut_range: 11.5
-	inner_angle: 5.0
-	outer_angle: 130.0
+	inner_angle: 40
+	outer_angle: 140.0
 
 	cut_direction: vertical	
 	
@@ -349,8 +349,8 @@ light_source : street.lamp.y.10.5m.angled15.half
 
 	range: 35
 	cut_range: 11.5
-	inner_angle: 5.0
-	outer_angle: 130.0
+	inner_angle: 40
+	outer_angle: 140.0
 
 	cut_direction: vertical	
 	
@@ -371,8 +371,8 @@ light_source : street.lamp.y.10.5m.half
 
 	range: 35
 	cut_range: 11.5
-	inner_angle: 5.0
-	outer_angle: 130.0
+	inner_angle: 60
+	outer_angle: 140.0
 
 	cut_direction: vertical	
 	
@@ -393,8 +393,8 @@ light_source : street.lamp.y.11m
 
 	range: 36
 	cut_range: 12
-	inner_angle: 5.0
-	outer_angle: 130.0
+	inner_angle: 60.0
+	outer_angle: 140.0
 
 	cut_direction: vertical	
 
@@ -415,7 +415,7 @@ light_source : street.lamp.y.11m.angled25
 
 	range: 36
 	cut_range: 12
-	inner_angle: 5.0
+	inner_angle: 10.0
 	outer_angle: 130.0
 
 	cut_direction: vertical	
@@ -437,8 +437,8 @@ light_source : street.lamp.y.11m.half
 
 	range: 36
 	cut_range: 12
-	inner_angle: 5.0
-	outer_angle: 130.0
+	inner_angle: 60.0
+	outer_angle: 140.0
 
 	cut_direction: vertical	
 
@@ -459,8 +459,8 @@ light_source : street.lamp.y.12m
 
 	range: 39
 	cut_range: 13
-	inner_angle: 5.0
-	outer_angle: 130.0
+	inner_angle: 60.0
+	outer_angle: 140.0
 
 	cut_direction: vertical
 
@@ -481,7 +481,7 @@ light_source : street.lamp.y.12m.angled15
 
 	range: 39
 	cut_range: 13
-	inner_angle: 5.0
+	inner_angle: 20.0
 	outer_angle: 130.0
 
 	cut_direction: vertical
@@ -503,8 +503,8 @@ light_source : street.lamp.y.13m
 
 	range: 42
 	cut_range: 14
-	inner_angle: 5.0
-	outer_angle: 130.0
+	inner_angle: 60.0
+	outer_angle: 140.0
 
 	cut_direction: vertical
 
@@ -525,8 +525,8 @@ light_source : street.lamp.y.13m.half
 
 	range: 42
 	cut_range: 14
-	inner_angle: 5.0
-	outer_angle: 130.0
+	inner_angle: 60.0
+	outer_angle: 140.0
 
 	cut_direction: vertical
 
@@ -547,8 +547,8 @@ light_source : street.lamp.y.14m
 
 	range: 45
 	cut_range: 15
-	inner_angle: 5.0
-	outer_angle: 130.0
+	inner_angle: 60.0
+	outer_angle: 140.0
 
 	dir_type: all
 	model: "/model/flare/lamp_4k.pmd"
@@ -567,8 +567,8 @@ light_source : street.lamp.y.14m.half
 
 	range: 45
 	cut_range: 15
-	inner_angle: 5.0
-	outer_angle: 130.0
+	inner_angle: 60.0
+	outer_angle: 140.0
 
 	dir_type: all
 	model: "/model/flare/lamp_4k.pmd"
@@ -587,8 +587,8 @@ light_source : street.lamp.y.15m
 
 	range: 48
 	cut_range: 16
-	inner_angle: 5.0
-	outer_angle: 130.0
+	inner_angle: 80.0
+	outer_angle: 140.0
 
 	cut_direction: vertical
 	
@@ -609,8 +609,8 @@ light_source : street.lamp.y.15m.half
 
 	range: 50
 	cut_range: 16.5
-	inner_angle: 5.0
-	outer_angle: 130.0
+	inner_angle: 80.0
+	outer_angle: 140.0
 
 	cut_direction: vertical
 	
@@ -631,8 +631,8 @@ light_source : street.lamp.y.17m
 
 	range: 54
 	cut_range: 18
-	inner_angle: 5.0
-	outer_angle: 130.0
+	inner_angle: 80.0
+	outer_angle: 140.0
 
 	dir_type: all
 	model: "/model/flare/lamp_4k.pmd"
@@ -651,8 +651,8 @@ light_source : street.lamp.y.20m
 	
 	range: 63
 	cut_range: 21
-	inner_angle: 5.0
-	outer_angle: 130.0
+	inner_angle: 80.0
+	outer_angle: 140.0
 
 	dir_type: all
 	model: "/model/flare/lamp_4k.pmd"

@@ -13,6 +13,11 @@ consistent style.
   newer fill lights used in underground depots, player garages and some bus stations. Four orange
   roadwork / sign blinkers and the white tram signal on red, missing with Better Flares Base, come back
   too.
+- Street lamps that light the road but show no flare get one. Better Flares adds the glare through its own
+  copies of the lamp models and misses about a quarter of the lamps on the map; this mod ships patched
+  copies of those models.
+- Never darker than the base game: no light reaches less far or has a narrower beam than in the base game,
+  and lamps whose Better Flares model lost a light get it back.
 - Environment flares Better Flares leaves vanilla get its sprites where it has one for that colour:
   photographers' camera flashes, plane / obstruction lights (white, red, green) and green lamps. Blue beacons and
   coloured or decorative lamps (Akureyri pier, Genoa bridge, coloured omni lights) stay as in the base game.
@@ -35,5 +40,7 @@ Only for Euro Truck Simulator 2 1.62 with Better Flares v4.9 / v4.9.1. Better Fl
 Lights Addon are both required. Use the plain City Lights Addon, not "City Lights Addon with Fog".
 --------------------
 [orange]Changelog
-[normal]1.0.0 - First release. Base-game brightness with the Better Flares look, the lights City Lights
+[normal]1.1.0 - Flares on street lamps that had none (111 patched lamp models). Range and beam angles never
+below the base game's. Lamps that were darker than the base game because of their Better Flares model fixed.
+1.0.0 - First release. Base-game brightness with the Better Flares look, the lights City Lights
 drops on game 1.62 restored, and Better Flares sprites on environment flares it leaves vanilla.

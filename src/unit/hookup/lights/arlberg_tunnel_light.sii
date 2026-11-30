@@ -1,0 +1,15 @@
+SiiNunit
+{
+light_source : arlberg.tunnel.light
+{
+	setup: lumen_hue_saturation
+	ambient_color: (0.1, 220, 40)
+	diffuse_color: (3000, 210, 20)
+	specular_color: (3000, 210, 20)
+
+	range: 45.0
+	cut_range: 15.0
+	inner_angle: 50.0
+	outer_angle: 150.0
+}
+}

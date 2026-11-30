@@ -9,7 +9,7 @@ light_source : port.lamp.light
 
 	range: 84
 	cut_range: 28
-	inner_angle: 5.0
-	outer_angle: 130.0
+	inner_angle: 155.0
+	outer_angle: 170.0
 }
 }

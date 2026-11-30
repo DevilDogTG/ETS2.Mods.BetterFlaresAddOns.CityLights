@@ -9,7 +9,7 @@ light_source : tollgate.lamp.light
 
 	range: 123
 	cut_range: 41
-	inner_angle: 5.0
+	inner_angle: 50.0
 	outer_angle: 130.0
 
 	dir_type: all

@@ -7,6 +7,6 @@ light_source : basement.omni.light
 	diffuse_color: (17, 45, 55)
 
 	type: point
-	range: 50
+	range: 80
 }
 }

@@ -9,7 +9,7 @@ light_source : lochkov.tshaped
 
 	range: 54
 	cut_range: 18
-	inner_angle: 5.0
+	inner_angle: 90.0
 	outer_angle: 130.0
 }
 }

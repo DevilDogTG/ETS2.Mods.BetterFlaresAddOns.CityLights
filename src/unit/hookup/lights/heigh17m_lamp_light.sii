@@ -7,10 +7,10 @@ light_source : heigh17m.lamp.light
 	diffuse_color: (7000, 45, 55)
 	specular_color: (7000, 45, 55)
 
-	range: 54.0
+	range: 59.0
 	cut_range: 18.0
-	inner_angle: 5.0
-	outer_angle: 130.0
+	inner_angle: 90.0
+	outer_angle: 140.0
 
 	dir_type: all
 	model: "/model/flare/lamp_4k.pmd"

@@ -35,7 +35,7 @@ light_source : light.b.5m.no.flare
 
 	range: 18
 	cut_range: 6
-	inner_angle: 5.0
+	inner_angle: 60.0
 	outer_angle: 130.0
 }
 
@@ -48,7 +48,7 @@ light_source : light.b.6m.no.flare
 
 	range: 21
 	cut_range: 7.0
-	inner_angle: 5.0
+	inner_angle: 60.0
 	outer_angle: 130.0
 }
 
@@ -61,7 +61,7 @@ light_source : light.b.7m.no.flare
 
 	range: 24
 	cut_range: 8
-	inner_angle: 5.0
+	inner_angle: 60.0
 	outer_angle: 130.0
 }
 
@@ -74,7 +74,7 @@ light_source : light.b.9m.no.flare
 
 	range: 30
 	cut_range: 10
-	inner_angle: 5.0
+	inner_angle: 60.0
 	outer_angle: 130.0
 }
 
@@ -87,7 +87,7 @@ light_source : light.b.11m.no.flare
 
 	range: 36
 	cut_range: 12
-	inner_angle: 5.0
+	inner_angle: 60.0
 	outer_angle: 130.0
 }
 
@@ -100,7 +100,7 @@ light_source : light.b.13m.no.flare
 
 	range: 42
 	cut_range: 14
-	inner_angle: 5.0
+	inner_angle: 60.0
 	outer_angle: 130.0
 }
 
@@ -113,7 +113,7 @@ light_source : light.b.15m.no.flare
 
 	range: 48
 	cut_range: 16
-	inner_angle: 5.0
+	inner_angle: 60.0
 	outer_angle: 130.0
 }
 
@@ -126,7 +126,7 @@ light_source : light.b.17m.no.flare
 
 	range: 54
 	cut_range: 18
-	inner_angle: 5.0
+	inner_angle: 60.0
 	outer_angle: 130.0
 }
 
@@ -139,7 +139,7 @@ light_source : light.b.20m.no.flare
 
 	range: 63
 	cut_range: 21
-	inner_angle: 5.0
+	inner_angle: 60.0
 	outer_angle: 130.0
 }
 
@@ -152,7 +152,7 @@ light_source : light.b.25m.no.flare
 
 	range: 78
 	cut_range: 26
-	inner_angle: 5.0
+	inner_angle: 60.0
 	outer_angle: 130.0
 }
 

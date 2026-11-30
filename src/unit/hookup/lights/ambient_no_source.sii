@@ -9,8 +9,8 @@ light_source : ambient.no.source
 
 	range: 57
 	cut_range: 19
-	inner_angle: 5.0
-	outer_angle: 130.0
+	inner_angle: 150.0
+	outer_angle: 170.0
 
 	forward_distance: false
 }

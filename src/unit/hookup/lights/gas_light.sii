@@ -9,7 +9,7 @@ light_source : lamp.gas.light
 
 	range: 33.0
 	cut_range: 12.0
-	inner_angle: 5.0
+	inner_angle: 80.0
 	outer_angle: 130.0
 
 	dir_type: all

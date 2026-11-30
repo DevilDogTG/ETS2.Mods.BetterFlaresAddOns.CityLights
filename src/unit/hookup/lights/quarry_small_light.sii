@@ -10,8 +10,8 @@ light_source : quarry.small.light
 	range: 48
 	cut_range: 16
 
-	inner_angle: 5.0
-	outer_angle: 130.0
+	inner_angle: 80.0
+	outer_angle: 140.0
 
 	dir_type: all
 	model: "/model/flare/lamp_4k.pmd"

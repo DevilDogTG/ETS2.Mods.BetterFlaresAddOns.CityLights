@@ -10,7 +10,7 @@ light_source : heigh11m.lamp.light
 	range: 36
 	cut_range: 12
 	inner_angle: 5.0
-	outer_angle: 130.0
+	outer_angle: 140.0
 
 	cut_direction: vertical
 
@@ -32,7 +32,7 @@ light_source : heigh11m.lamp.light.angled10
 	range: 39
 	cut_range: 13
 	inner_angle: 5.0
-	outer_angle: 130.0
+	outer_angle: 140.0
 
 	cut_direction: vertical
 

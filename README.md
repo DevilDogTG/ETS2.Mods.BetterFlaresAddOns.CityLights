@@ -5,7 +5,7 @@ Flares look (flare sprites, colour shift, beam shape) but light the world about 
 lights City Lights drops on game 1.62 come back, and environment lights Better Flares never touches get the same
 style.
 
-**Status: `1.0.0`** (brightness + 1.62 restore + Better Flares sprites on untouched environment flares + the missing white tram traffic flare). ETS2 1.62 only, Better Flares Base 4.9.1 + City Lights 4.9. An ATS twin
+**Status: `1.1.0-dev.1`** (1.0.0 + flares on bare street lamps + never darker than the base game; test build, [T4](docs/tuning.md)). ETS2 1.62 only, Better Flares Base 4.9.1 + City Lights 4.9. An ATS twin
 repo comes later.
 
 ## Load order
@@ -28,6 +28,14 @@ Top = highest priority in Mod Manager:
   base game's full unit list, so they come back. Better Flares Base's `light_blinking.sii` (4 orange blinkers)
   and `tr_light_flares.sii` (`flare.traffic.white.rh`, the steady white tram aspect on red) have the same
   problem; they come back too, styled like their Better Flares twin where one exists.
+- **Flares on bare lamps (1.1.0):** since 1.62 a lamp's light is a `template.light.lamp.*` unit with no sprite.
+  Better Flares adds the glare through its own copies of the lamp models and leaves 91 lamp models (about a
+  quarter of the lamps placed on the map) bare. This mod ships patched copies of those models with a
+  `flare.street.lamp.*` point at every light ([ADR-0003](docs/adr/ADR-0003-generated-lamp-models-and-vanilla-floors.md)).
+  Three lamp models lit only by fill or omni lights stay bare.
+- **Never darker than the base game (1.1.0):** `range`, `cut_range` and the cone angles are never below the base
+  game's, and 14 lamp models whose Better Flares copy lost a light (or points at a unit no file defines) are
+  brought back to the base model's total. Brighter than the base game is left alone.
 - **Untouched environment flares:** photographers' camera flashes (crowd movers), plane / obstruction lights and green lamps get the
   sprite Better Flares uses for the same vanilla sprite elsewhere ([ADR-0002](docs/adr/ADR-0002-env-flares-and-bf-base-restore.md)).
   Blue beacons and the yellow garage lamp have no Better Flares sprite and stay vanilla; the untouched
@@ -39,15 +47,22 @@ Not here: headlights (MoreVisibility), traffic-light timing / locators / lens te
 interior / plate lights.
 
 ## How it works
-The `src/unit/` files are **generated, not hand-edited**, from the extracted base game 1.62 and Better Flares 4.9.1,
-so a game or Better Flares update is a regenerate, not a re-edit. Design: [ADR-0001](docs/adr/ADR-0001-generated-city-lights-files.md).
+The `src/unit/` and `src/model*/` files are **generated, not hand-edited**, from the extracted base game 1.62 and Better Flares 4.9.1,
+so a game or Better Flares update is a regenerate, not a re-edit. Design: [ADR-0001](docs/adr/ADR-0001-generated-city-lights-files.md),
+[ADR-0003](docs/adr/ADR-0003-generated-lamp-models-and-vanilla-floors.md).
 
 `tools/generate_citylights.py` takes each City Lights file at a base-game path and
 - keeps every Better Flares unit's own block, raising only `diffuse_color` / `specular_color` intensity to
   `max(Better Flares, intensity x base game)` (`ambient_color` has its own lever, off by default);
 - appends the base units City Lights' (and Better Flares Base's) copy lacks, styled from their Better Flares sibling
   or twin;
+- raises `range`, `cut_range`, `inner_angle` and `outer_angle` to the base game's where Better Flares is below;
 - writes only files that differ from Better Flares', and fails on any `model:` it introduces that doesn't resolve.
+
+`tools/lamp_models.py` (called by the generator) patches lamp models: Better Flares' copy where it ships one, else
+the base model, with flare locators added to bare variants and lights added where a variant is darker than the
+base model. Only changed `.pmg` files are written (111). The run fails if a patched model's geometry changed, an
+added hookup is undefined, a flare would draw twice, or any lamp variant is darker than the base game.
 
 | Lever (`LEVERS`) | Effect |
 |---|---|
@@ -55,12 +70,15 @@ so a game or Better Flares update is a regenerate, not a re-edit. Design: [ADR-0
 | `ambient` | ambient target, same rule (`None` = BF's) |
 | `restore` | re-add the units City Lights and Better Flares Base drop on 1.62 |
 | `env` | Better Flares sprites on environment flares it leaves vanilla |
+| `reach` | `range` / `cut_range` never below the base game's |
+| `cone` | `inner_angle` / `outer_angle` never below the base game's |
+| `lamps` | patched lamp models: flares on bare lamps, no lamp variant darker than the base model |
 
 Test rounds and their values: [`docs/tuning.md`](docs/tuning.md).
 
 ## Build
 ```
-python tools/generate_citylights.py                    # regenerate src/unit/hookup (--notes lists kept / restored units)
+python tools/generate_citylights.py                    # regenerate src/unit/hookup and the lamp models (--notes lists every change)
 python tools/generate_citylights.py --neutral --out <dir>   # identity check: must equal City Lights byte-for-byte
 python tools/generate_cover.py                         # src/cover.jpg from logo.png + manifest version (also run by prePack)
 ```

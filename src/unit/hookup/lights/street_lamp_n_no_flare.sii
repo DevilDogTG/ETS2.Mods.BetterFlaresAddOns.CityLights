@@ -35,8 +35,8 @@ light_source : street.lamp.n.5m.no.flare
 
 	range: 18
 	cut_range: 6
-	inner_angle: 5.0
-	outer_angle: 130.0
+	inner_angle: 80.0
+	outer_angle: 140.0
 }
 
 light_source : street.lamp.n.6m.no.flare
@@ -48,8 +48,8 @@ light_source : street.lamp.n.6m.no.flare
 
 	range: 21
 	cut_range: 7
-	inner_angle: 5.0
-	outer_angle: 130.0
+	inner_angle: 80.0
+	outer_angle: 140.0
 }
 
 light_source : street.lamp.n.7m.no.flare
@@ -61,8 +61,8 @@ light_source : street.lamp.n.7m.no.flare
 
 	range: 24
 	cut_range: 8
-	inner_angle: 5.0
-	outer_angle: 130.0
+	inner_angle: 80.0
+	outer_angle: 140.0
 }
 
 light_source : street.lamp.n.8m.no.flare
@@ -74,8 +74,8 @@ light_source : street.lamp.n.8m.no.flare
 
 	range: 27
 	cut_range: 9
-	inner_angle: 5.0
-	outer_angle: 130.0
+	inner_angle: 40.0
+	outer_angle: 140.0
 }
 
 light_source : street.lamp.n.9m.no.flare
@@ -87,8 +87,8 @@ light_source : street.lamp.n.9m.no.flare
 
 	range: 30
 	cut_range: 10
-	inner_angle: 5.0
-	outer_angle: 130.0
+	inner_angle: 80.0
+	outer_angle: 140.0
 }
 
 light_source : street.lamp.n.10m.no.flare #small US street lamp
@@ -113,7 +113,7 @@ light_source : street.lamp.n.10m.no.flare.angled15
 
 	range: 33
 	cut_range: 11
-	inner_angle: 5.0
+	inner_angle: 20.0
 	outer_angle: 130.0
 	
 	cut_direction: vertical	
@@ -142,7 +142,7 @@ light_source : street.lamp.n.12m.no.flare
 	range: 39
 	cut_range: 13
 	inner_angle: 5.0
-	outer_angle: 130.0
+	outer_angle: 140.0
 }
 
 light_source : street.lamp.n.13m.no.flare
@@ -152,10 +152,10 @@ light_source : street.lamp.n.13m.no.flare
 	diffuse_color: (5100, 50, 15)
 	specular_color: (5100, 50, 15)
 
-	range: 42
+	range: 48
 	cut_range: 16
-	inner_angle: 5.0
-	outer_angle: 130.0
+	inner_angle: 80.0
+	outer_angle: 140.0
 }
 
 light_source : street.lamp.n.14m.no.flare
@@ -165,10 +165,10 @@ light_source : street.lamp.n.14m.no.flare
 	diffuse_color: (19200, 50, 15)
 	specular_color: (19200, 50, 15)
 
-	range: 45
+	range: 48
 	cut_range: 16
-	inner_angle: 5.0
-	outer_angle: 130.0
+	inner_angle: 60
+	outer_angle: 140.0
 }
 
 light_source : street.lamp.n.15m.no.flare #big double US street lamp
@@ -191,10 +191,10 @@ light_source : street.lamp.n.17m.no.flare
 	diffuse_color: (3800, 50, 15)
 	specular_color: (3800, 50, 15)
 
-	range: 54
+	range: 60
 	cut_range: 20
-	inner_angle: 5.0
-	outer_angle: 130.0
+	inner_angle: 80.0
+	outer_angle: 140.0
 }
 
 light_source : street.lamp.n.20m.no.flare
@@ -206,7 +206,7 @@ light_source : street.lamp.n.20m.no.flare
 
 	range: 63
 	cut_range: 21
-	inner_angle: 5.0
-	outer_angle: 130.0
+	inner_angle: 80.0
+	outer_angle: 140.0
 }
 }

@@ -9,7 +9,7 @@ light_source : ferry.interior.backlight.north
 
 	range: 63.0
 	cut_range: 21.0
-	inner_angle: 5.0
+	inner_angle: 65.0
 	outer_angle: 130.0
 }
 }

@@ -8,6 +8,6 @@ light_source : garage.interior.omni.light
 	specular_color: (40, 45, 55)
 
 	type: point
-	range: 14
+	range: 16
 }
 }

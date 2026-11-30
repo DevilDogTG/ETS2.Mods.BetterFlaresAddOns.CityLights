@@ -62,7 +62,7 @@ light_source : street.lamp.y.7m.no.flare
 	range: 24
 	cut_range: 8
 	inner_angle: 5.0
-	outer_angle: 130.0
+	outer_angle: 140.0
 }
 
 light_source : street.lamp.y.8m.no.flare
@@ -75,7 +75,7 @@ light_source : street.lamp.y.8m.no.flare
 	range: 27
 	cut_range: 9
 	inner_angle: 5.0
-	outer_angle: 130.0
+	outer_angle: 140.0
 }
 
 light_source : street.lamp.y.9m.no.flare
@@ -88,7 +88,7 @@ light_source : street.lamp.y.9m.no.flare
 	range: 30
 	cut_range: 10
 	inner_angle: 5.0
-	outer_angle: 130.0
+	outer_angle: 140.0
 }
 
 light_source : street.lamp.y.9m.no.flare.angled15
@@ -101,7 +101,7 @@ light_source : street.lamp.y.9m.no.flare.angled15
 	range: 48
 	cut_range: 16
 	inner_angle: 5.0
-	outer_angle: 130.0
+	outer_angle: 140.0
 }
 
 light_source : street.lamp.y.10m.no.flare
@@ -114,7 +114,7 @@ light_source : street.lamp.y.10m.no.flare
 	range: 33
 	cut_range: 11
 	inner_angle: 5.0
-	outer_angle: 130.0
+	outer_angle: 140.0
 
 	cut_direction: vertical		
 }
@@ -128,8 +128,8 @@ light_source : street.lamp.y.10.5m.no.flare
 
 	range: 35
 	cut_range: 11.5
-	inner_angle: 5.0
-	outer_angle: 130.0
+	inner_angle: 60
+	outer_angle: 140.0
 
 	cut_direction: vertical		
 }
@@ -144,7 +144,7 @@ light_source : street.lamp.y.11m.no.flare
 	range: 36
 	cut_range: 12
 	inner_angle: 5.0
-	outer_angle: 130.0
+	outer_angle: 140.0
 }
 
 light_source : street.lamp.y.12m.no.flare
@@ -157,7 +157,7 @@ light_source : street.lamp.y.12m.no.flare
 	range: 39
 	cut_range: 13
 	inner_angle: 5.0
-	outer_angle: 130.0
+	outer_angle: 140.0
 }
 
 light_source : street.lamp.y.13m.no.flare
@@ -170,7 +170,7 @@ light_source : street.lamp.y.13m.no.flare
 	range: 42
 	cut_range: 14
 	inner_angle: 5.0
-	outer_angle: 130.0
+	outer_angle: 140.0
 }
 
 light_source : street.lamp.y.14m.no.flare
@@ -183,7 +183,7 @@ light_source : street.lamp.y.14m.no.flare
 	range: 45
 	cut_range: 15
 	inner_angle: 5.0
-	outer_angle: 130.0
+	outer_angle: 140.0
 }
 
 light_source : street.lamp.y.15m.no.flare
@@ -196,7 +196,7 @@ light_source : street.lamp.y.15m.no.flare
 	range: 48
 	cut_range: 16
 	inner_angle: 5.0
-	outer_angle: 130.0
+	outer_angle: 140.0
 }
 
 light_source : street.lamp.y.17m.no.flare
@@ -209,7 +209,7 @@ light_source : street.lamp.y.17m.no.flare
 	range: 54
 	cut_range: 18
 	inner_angle: 5.0
-	outer_angle: 130.0
+	outer_angle: 140.0
 }
 
 light_source : street.lamp.y.20m.no.flare
@@ -222,7 +222,7 @@ light_source : street.lamp.y.20m.no.flare
 	range: 63
 	cut_range: 21
 	inner_angle: 5.0
-	outer_angle: 130.0
+	outer_angle: 140.0
 }
 
 light_source : street.lamp.y.30m.no.flare.narrow
@@ -234,7 +234,7 @@ light_source : street.lamp.y.30m.no.flare.narrow
 
 	range: 93
 	cut_range: 31
-	inner_angle: 5.0
+	inner_angle: 20.0
 	outer_angle: 130.0
 }
 }
