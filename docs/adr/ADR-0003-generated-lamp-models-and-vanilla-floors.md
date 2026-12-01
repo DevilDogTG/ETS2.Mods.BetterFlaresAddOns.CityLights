@@ -56,3 +56,4 @@ that have one. An audit of every model in the lamp folders (375 models plus 51 L
 - Not covered: lamps on curve items and inside prefabs keep whatever model they use (the same files where the
   model is one of these); `city.tunnel.light` and `omni.b.20m`, whose measuring unit Better Flares changed, cannot
   be compared and stay Better Flares'; `ambient_color` stays at Better Flares' value (lever `ambient`, off).
+  Since 1.2.0 the ambient is raised: [ADR-0004](ADR-0004-ambient-at-half-the-base-game.md).
