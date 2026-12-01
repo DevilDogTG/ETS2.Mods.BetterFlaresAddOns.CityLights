@@ -33,12 +33,15 @@ that have one. An audit of every model in the lamp folders (375 models plus 51 L
      `template.light.lamp.<c>.*` or a `*.<c>.*.no.flare*` unit: same part, position and rotation as the light,
      hookup `flare.street.lamp.<c>` (Better Flares' unit: y `lamp_2k`, n `lamp_6k`, b `lamp_9k`). One flare per
      spot. Variants lit only by fill or omni lights stay bare and are listed with `--notes`.
-   - **Colour** (added in 1.2.0, between parity and flare, all models). The flare follows the light: a
+   - **Colour** (added in 1.2.1, between parity and flare, all models). The flare follows the light: a
      `flare.street.lamp.<d>` locator on a part whose lights all carry another colour letter `c` is re-hooked to
      `flare.street.lamp.<c>` (same `.wide` / `.s1` form). Found on the base game's `lamp_small_02_gr` (variant
-     `white`) and on `tollgate_lamp_no_light` after the parity pass; this makes 112 model files. The run fails if
-     a part keeps such a flare. A flare on a part that several variants share (`lamp_small_03_gr`) is not seen by
-     this per-part rule.
+     `white`) and on `tollgate_lamp_no_light` after the parity pass. Where the light sits on another part, the
+     variants that show the flare's part decide: one colour for all of them is a re-hook; different colours
+     (the base game's `lamp_small_03_gr`: one yellow flare on a part both variants show) is a move - the locator
+     is taken off the shared part and a flare of each variant's colour is added, at the same spot, to the part
+     that holds that variant's light. This is the one case where an original locator is not kept. 113 model
+     files. The run fails if a part or a variant keeps a street-lamp flare of a colour none of its lights has.
    - A model is written only when it changed, and only its `.pmg`: locators live there, so the source's `.pmd` and
      `.pmc` stay valid (Better Flares' own flare copies have a byte-identical `.pmd` in the cases checked).
 2. **Floors** (levers `reach`, `cone`) in the unit pass of ADR-0001: `range`, `cut_range`, `inner_angle` and

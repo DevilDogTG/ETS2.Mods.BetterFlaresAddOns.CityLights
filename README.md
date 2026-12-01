@@ -5,7 +5,8 @@ Flares look (flare sprites, colour shift, beam shape) but light the world about 
 lights City Lights drops on game 1.62 come back, and environment lights Better Flares never touches get the same
 style.
 
-**Status: `1.2.0`** (1.1.0 + ambient light at half the base game's). ETS2 1.62 only, Better Flares Base 4.9.1 + City Lights 4.9. An ATS twin
+**Status: `1.2.1`** (1.1.0 + ambient light at half the base game's + flares in their light's colour; 1.2.0 was
+built but not released on its own). ETS2 1.62 only, Better Flares Base 4.9.1 + City Lights 4.9. An ATS twin
 repo comes later.
 
 ## Load order
@@ -33,11 +34,11 @@ Top = highest priority in Mod Manager:
   quarter of the lamps placed on the map) bare. This mod ships patched copies of those models with a
   `flare.street.lamp.*` point at every light ([ADR-0003](docs/adr/ADR-0003-generated-lamp-models-and-vanilla-floors.md)).
   Three lamp models lit only by fill or omni lights stay bare.
-- **Flare in the light's colour (1.2.0):** a street-lamp flare on the same model part as a light of another colour
-  is re-hooked to the flare of the light's colour. Two models today: the base game's `lamp_small_02_gr` (variant
-  `white`: white light, yellow flares) and `tollgate_lamp_no_light` (white flare beside the yellow light 1.1.0
-  gave it back). Not covered: `lamp_small_03_gr`, whose yellow flare sits on a part both variants share, so its
-  white variant still shows it.
+- **Flare in the light's colour (1.2.1):** a street-lamp flare beside a light of another colour is re-hooked to
+  the flare of the light's colour. Three models today: the base game's `lamp_small_02_gr` (variant `white`: white
+  light, yellow flares), `tollgate_lamp_no_light` (white flare beside the yellow light 1.1.0 gave it back) and
+  the base game's `lamp_small_03_gr`, whose one yellow flare sits on a part both variants show: there the flare
+  is moved to each variant's own part, white for the white light and yellow for the yellow one.
 - **Never darker than the base game (1.1.0):** `range`, `cut_range` and the cone angles are never below the base
   game's, and 14 lamp models whose Better Flares copy lost a light (or points at a unit no file defines) are
   brought back to the base model's total. Brighter than the base game is left alone.
@@ -72,9 +73,10 @@ so a game or Better Flares update is a regenerate, not a re-edit. Design: [ADR-0
 
 `tools/lamp_models.py` (called by the generator) patches lamp models: Better Flares' copy where it ships one, else
 the base model, with flare locators added to bare variants, lights added where a variant is darker than the
-base model, and street-lamp flares re-hooked to their light's colour. Only changed `.pmg` files are written (112).
-The run fails if a patched model's geometry changed, an added hookup is undefined, a flare would draw twice, any
-lamp variant is darker than the base game, or a part keeps a street-lamp flare of another colour than its light.
+base model, and street-lamp flares re-hooked (or moved to the variant's part) to match their light's colour. Only
+changed `.pmg` files are written (113). The run fails if a patched model's geometry changed, an added hookup is
+undefined, a flare would draw twice, any lamp variant is darker than the base game, or a part or variant keeps a
+street-lamp flare of another colour than its light.
 
 | Lever (`LEVERS`) | Effect |
 |---|---|
