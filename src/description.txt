@@ -42,9 +42,10 @@ Only for Euro Truck Simulator 2 1.62 with Better Flares v4.9 / v4.9.1. Better Fl
 Lights Addon are both required. Use the plain City Lights Addon, not "City Lights Addon with Fog".
 --------------------
 [orange]Changelog
-[normal]1.2.0 - Ambient light of environment lights raised from Better Flares' minimum to half the base game's.
-Fixed: two lamp models showed a flare of another colour than their light (double lanterns with white
-light, toll-gate lamps).
+[normal]1.2.1 - Fixed: three lamp models showed a flare of another colour than their light (two kinds of small
+lanterns with white light, toll-gate lamps).
+1.2.0 - Ambient light of environment lights raised from Better Flares' minimum to half the base game's
+(released as part of 1.2.1).
 1.1.0 - Flares on street lamps that had none (111 patched lamp models). Range and beam angles never
 below the base game's. Lamps that were darker than the base game because of their Better Flares model fixed.
 1.0.0 - First release. Base-game brightness with the Better Flares look, the lights City Lights

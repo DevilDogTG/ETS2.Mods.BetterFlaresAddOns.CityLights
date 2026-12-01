@@ -15,7 +15,9 @@ source's `.pmd`), colour per part:
           then the brightest light locator is duplicated until the total is reached, or, where the copy has
           no light of that kind at all, the base model's light locators are added.
   colour  a `flare.street.lamp.<y|n|b>` locator on a part whose lights all carry another colour letter is
-          re-hooked to the flare unit of the light's colour (same `.wide` / `.s1` form).
+          re-hooked to the flare unit of the light's colour (same `.wide` / `.s1` form). Where the flare sits
+          on a part that variants with lights of different colours share, it is taken off that part and a
+          flare of each variant's colour is added to the part holding that variant's light.
   flare   a variant that has a light and no sprite gets one flare locator per light locator hooked to a
           street-lamp light unit - same part, position and rotation as the light, hookup
           `flare.street.lamp.<y|n|b>` (BF's own units and sprites).
@@ -96,10 +98,10 @@ class Model:
         if self.shown and len(self.part_names) != len(self.shown[0]):
             raise ValueError(f"{rel}: .pmg has {len(self.part_names)} parts, .pmd {len(self.shown[0])}")
         keys = self.pmg.locator_keys()
-        self.parts: list[list[dict]] = []                            # per part: {loc, key, hookup, added}
+        self.parts: list[list[dict]] = []                            # per part: {loc, key, index, hookup, added, removed}
         for _name, _, _, count, first in self.pmg.parts:
-            self.parts.append([dict(loc=self.pmg.locators[i], key=keys[i], hookup=self.pmg.locators[i].hookup, added=False)
-                               for i in range(first, first + count)])
+            self.parts.append([dict(loc=self.pmg.locators[i], key=keys[i], index=i, hookup=self.pmg.locators[i].hookup,
+                                    added=False, removed=False) for i in range(first, first + count)])
         numbers = [int(m.group(1)) for loc in self.pmg.locators if (m := ML_RE.match(loc.name))]
         self._next = max(numbers, default=0) + 1
 
@@ -107,25 +109,44 @@ class Model:
         return [i for i, on in enumerate(self.shown[self.variants.index(variant)]) if on]
 
     def entries(self, variant: str) -> list[tuple[int, dict]]:
-        return [(pi, e) for pi in self.parts_of(variant) for e in self.parts[pi] if e["hookup"]]
+        return [(pi, e) for pi in self.parts_of(variant) for e in self.parts[pi] if e["hookup"] and not e["removed"]]
 
     def add(self, part: int, like: pmg.Locator, hookup: str) -> None:
         loc = pmg.Locator(f"ml{self._next}", like.position, hookup, like.scale, like.rotation)
         self._next += 1
-        self.parts[part].append(dict(loc=loc, key=None, hookup=hookup, added=True))
+        self.parts[part].append(dict(loc=loc, key=None, index=None, hookup=hookup, added=True, removed=False))
 
     def changed(self) -> bool:
-        return any(e["added"] or e["hookup"] != e["loc"].hookup for part in self.parts for e in part)
+        return any(e["added"] or e["removed"] or e["hookup"] != e["loc"].hookup for part in self.parts for e in part)
 
     def data(self) -> bytes:
-        rename = {e["key"]: e["hookup"] for part in self.parts for e in part if not e["added"] and e["hookup"] != e["loc"].hookup}
+        rename = {e["key"]: e["hookup"] for part in self.parts for e in part
+                  if not e["added"] and not e["removed"] and e["hookup"] != e["loc"].hookup}
         model = pmg.Pmg(self.pmg.with_hookups(rename), self.rel) if rename else self.pmg
+        drop = {e["index"] for part in self.parts for e in part if e["removed"]}
+        if drop:
+            model = pmg.Pmg(without_locators(model, drop), self.rel)
         added = {}
         for name, part in zip(self.part_names, self.parts):
             new = [e["loc"] for e in part if e["added"]]
             if new:
                 added[name] = new
         return model.with_locators(added) if added else model.data
+
+
+def without_locators(model: pmg.Pmg, drop: set[int]) -> bytes:
+    """File bytes without the locators at these indexes. The pmg library re-hooks and adds only; taking a locator
+    off a part means rewriting the locator table and every part's range, which its writer does from records."""
+    keep = [i for i in range(model.locator_count) if i not in drop]
+    parts = []
+    for raw in model._raw_parts:
+        raw = list(raw)
+        count, first = raw[3], raw[4]
+        if count:
+            raw[3] = sum(1 for i in range(first, first + count) if i not in drop)
+            raw[4] = sum(1 for i in keep if i < first)                # an emptied part keeps its place in the order
+        parts.append(raw)
+    return model._write([model._raw_locators[i] for i in keep], [model.locators[i].hookup for i in keep], parts)
 
 
 def name_of(hookup: str) -> str:
@@ -235,31 +256,101 @@ def flare_mismatches(model: Model, units: dict[str, Unit]) -> list[tuple[int, di
     out = []
     for pi, part in enumerate(model.parts):
         letters = set()
-        for e in part:
-            u = unit_of(units, e["hookup"]) if e["hookup"] else None
+        live = [e for e in part if e["hookup"] and not e["removed"]]
+        for e in live:
+            u = unit_of(units, e["hookup"])
             if u and u.is_light and (m := LIGHT_COLOUR_RE.search(name_of(e["hookup"]))):
                 letters.add(m.group(1))
         if not letters:
             continue
-        for e in part:
-            m = STREET_FLARE_RE.match(name_of(e["hookup"])) if e["hookup"] else None
+        for e in live:
+            m = STREET_FLARE_RE.match(name_of(e["hookup"]))
             if m and m.group(1) not in letters:
                 out.append((pi, e, m, letters))
     return out
 
 
+def variant_colours(model: Model, units: dict[str, Unit], variant: str) -> dict[str, set[int]]:
+    """Light colour letter -> the parts holding such a light, over the parts a variant shows."""
+    out: dict[str, set[int]] = {}
+    for pi, e, _u in lights(units, model.entries(variant)):
+        if m := LIGHT_COLOUR_RE.search(name_of(e["hookup"])):
+            out.setdefault(m.group(1), set()).add(pi)
+    return out
+
+
+def variant_mismatches(model: Model, units: dict[str, Unit]) -> list[tuple[str, int, dict, set[str]]]:
+    """Street-lamp flares whose colour letter no light of a variant showing them has (the light may sit on
+    another part than the flare). -> (variant, part index, entry, the variant's light colour letters)."""
+    out = []
+    for variant in model.variants:
+        letters = set(variant_colours(model, units, variant))
+        if not letters:
+            continue
+        for pi, e in model.entries(variant):
+            m = STREET_FLARE_RE.match(name_of(e["hookup"]))
+            if m and m.group(1) not in letters:
+                out.append((variant, pi, e, letters))
+    return out
+
+
+def flare_unit(model: Model, units: dict[str, Unit], letter: str, suffix: str) -> str:
+    name = FLARE_UNIT.format(letter) + suffix
+    if name not in units or not units[name].sprite:
+        raise ValueError(f"{model.rel}: flare unit {name} is not defined with a sprite")
+    return name
+
+
 def colour_pass(model: Model, units: dict[str, Unit], report: Counter, notes: list[str]) -> None:
-    """A street-lamp flare takes the colour of the light on its part. A part lit in two colours is left to the check."""
+    """A street-lamp flare takes the colour of its light. What neither stage can settle is left to the check."""
+    # stage 1: flare and light on the same part
     for pi, e, m, letters in flare_mismatches(model, units):
         if len(letters) != 1:
             continue
         old = name_of(e["hookup"])
-        new = FLARE_UNIT.format(next(iter(letters))) + m.group(2)
-        if new not in units or not units[new].sprite:
-            raise ValueError(f"{model.rel}: flare unit {new} is not defined with a sprite")
+        new = flare_unit(model, units, next(iter(letters)), m.group(2))
         e["hookup"] = new + e["hookup"][len(old):]
         report["lamp flares set to their light's colour"] += 1
         notes.append(f"flare colour {old} -> {new}: {model.rel} part {model.part_names[pi]}")
+    # stage 2: the light sits on another part of the variant; the flare's part may be shared by variants
+    colours = {v: variant_colours(model, units, v) for v in model.variants}
+    for pi, part in enumerate(model.parts):
+        users = [v for v in model.variants if pi in model.parts_of(v)]
+        lit = [v for v in users if colours[v]]
+        for e in list(part):
+            m = STREET_FLARE_RE.match(name_of(e["hookup"])) if e["hookup"] and not e["removed"] and not e["added"] else None
+            if not m or all(m.group(1) in colours[v] for v in lit):
+                continue
+            if any(len(colours[v]) != 1 for v in lit):
+                continue
+            wanted = {v: next(iter(colours[v])) for v in lit}
+            old, params = name_of(e["hookup"]), e["hookup"][len(name_of(e["hookup"])):]
+            if len(set(wanted.values())) == 1:                       # one colour for every variant: re-hook
+                new = flare_unit(model, units, wanted[lit[0]], m.group(2))
+                e["hookup"] = new + params
+                report["lamp flares set to their light's colour"] += 1
+                notes.append(f"flare colour {old} -> {new}: {model.rel} part {model.part_names[pi]}")
+                continue
+            if len(lit) != len(users):
+                continue                                             # a variant without a coloured light would lose its flare
+            targets: dict[int, str] = {}                             # part -> colour letter
+            for v in lit:
+                c = wanted[v]
+                own = [q for q in sorted(colours[v][c])
+                       if all(set(colours[w]) == {c} for w in model.variants if q in model.parts_of(w))]
+                if not own:
+                    targets = {}
+                    break
+                targets[own[0]] = c
+            if not targets:
+                continue
+            for q, c in sorted(targets.items()):
+                model.add(q, e["loc"], flare_unit(model, units, c, m.group(2)) + params)
+            e["removed"] = True
+            report["lamp flares moved from a shared part to their variant's part"] += 1
+            notes.append(f"flare moved, {old} on shared part {model.part_names[pi]} -> "
+                         + ", ".join(f"{FLARE_UNIT.format(c) + m.group(2)} on {model.part_names[q]}" for q, c in sorted(targets.items()))
+                         + f": {model.rel}")
 
 
 def is_sprite(units: dict[str, Unit], entry: dict) -> bool:
@@ -313,19 +404,24 @@ def check_written(model: Model, data: bytes, units: dict[str, Unit]) -> None:
     new = pmg.Pmg(data, model.rel)
     if new.geometry_fingerprint() != model.pmg.geometry_fingerprint():
         raise ValueError(f"{model.rel}: geometry changed while patching")
-    old = Counter((loc.name, loc.position, loc.rotation) for loc in model.pmg.locators)
+    planned = [e for part in model.parts for e in part if not e["removed"]]
+    old = Counter((e["loc"].name, e["loc"].position, e["loc"].rotation) for e in planned if not e["added"])
     kept = Counter((loc.name, loc.position, loc.rotation) for loc in new.locators)
     if old - kept:
         raise ValueError(f"{model.rel}: original locators lost while patching")
+    if len(new.locators) != len(planned):
+        raise ValueError(f"{model.rel}: {len(new.locators)} locators written, {len(planned)} planned")
     if [p[0] for p in new.parts] != model.part_names:
         raise ValueError(f"{model.rel}: parts changed while patching")
     for name, part in zip(model.part_names, model.parts):
-        want = Counter(e["hookup"] for e in part)
+        want = Counter(e["hookup"] for e in part if not e["removed"])
         have = Counter(loc.hookup for loc in new.part_locators().get(name, []))
         if model.part_names.count(name) == 1 and want != have:
             raise ValueError(f"{model.rel}: part {name} was written with other hookups than planned")
     for part in model.parts:
         for e in part:
+            if e["removed"]:
+                continue
             if (e["added"] or e["hookup"] != e["loc"].hookup) and unit_of(units, e["hookup"]) is None:
                 raise ValueError(f"{model.rel}: new hookup {e['hookup']} is defined by no unit")
 
@@ -376,6 +472,8 @@ def generate(base: Path, bf: Path, units: dict[str, Unit], vanilla: dict[str, Un
         raise ValueError("lamp variants darker than the base game:\n  " + "\n  ".join(below))
     wrong = [f"{rel} part {m.part_names[pi]}: {name_of(e['hookup'])} beside light colour {sorted(letters)}"
              for rel, m in models.items() for pi, e, _match, letters in flare_mismatches(m, units)]
+    wrong += [f"{rel} [{variant}] part {m.part_names[pi]}: {name_of(e['hookup'])}, the variant's lights are {sorted(letters)}"
+              for rel, m in models.items() for variant, pi, e, letters in variant_mismatches(m, units)]
     if wrong:
         raise ValueError("street-lamp flares of another colour than their light:\n  " + "\n  ".join(wrong))
     return out
