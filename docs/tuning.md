@@ -3,8 +3,7 @@
 Levers live at the top of `tools/generate_citylights.py` (`LEVERS`). One lever group per test build; each round is
 logged here with its values and the in-game verdict. At release this becomes the Tx table of released values.
 
-Released: **1.0.0** ships the T3 values (dev.3, all three rounds passed). Passed, not released yet: **1.1.0-dev.1**
-(T4).
+Released: **1.1.0** ships the T4 values (dev.1); **1.0.0** shipped the T3 values (dev.3, all three rounds passed).
 
 | Round | Build | Lever group | Values | What to check | Verdict |
 |---|---|---|---|---|---|
