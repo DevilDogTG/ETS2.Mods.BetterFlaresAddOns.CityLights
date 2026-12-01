@@ -7,12 +7,15 @@ Flares draws the glare from extra `flare.street.lamp.*` locators in its own copi
 lamp it does not ship (or ships without them) lights the road but shows no flare. A unit file cannot fix that.
 
 Per lamp model (`.pmg` in the lamp folders, LOD files included) the source is BF's copy where BF ships one,
-else the base model. Two passes, per variant (the parts a variant shows come from the source's `.pmd`):
+else the base model. Three passes; parity and flare work per variant (the parts a variant shows come from the
+source's `.pmd`), colour per part:
 
   parity  a variant of a BF copy whose lights total less than the base 1.62 model's (per measuring unit:
           lumen, lux, ...) is brought up to it: a hookup no unit defines is replaced by the base model's,
           then the brightest light locator is duplicated until the total is reached, or, where the copy has
           no light of that kind at all, the base model's light locators are added.
+  colour  a `flare.street.lamp.<y|n|b>` locator on a part whose lights all carry another colour letter is
+          re-hooked to the flare unit of the light's colour (same `.wide` / `.s1` form).
   flare   a variant that has a light and no sprite gets one flare locator per light locator hooked to a
           street-lamp light unit - same part, position and rotation as the light, hookup
           `flare.street.lamp.<y|n|b>` (BF's own units and sprites).
@@ -37,6 +40,8 @@ LAMP_DIRS = ("model/lamp/", "model2/lamp/", "model/props/lamp/", "asset/props/la
 TEMPLATE_RE = re.compile(r"^template\.light\.lamp\.([ynb])\.")       # the 1.62 lamp light units
 NO_FLARE_RE = re.compile(r"\.([ynb])\..*\.no\.flare")                # older units named after their missing sprite
 FLARE_UNIT = "flare.street.lamp.{}"
+STREET_FLARE_RE = re.compile(r"^flare\.street\.lamp\.([ynb])((?:\..+)?)$")   # colour letter, then `.wide` / `.s1` / nothing
+LIGHT_COLOUR_RE = re.compile(r"\.([ynb])(?:\.|$)")                   # colour letter in a light unit's name
 NUM_RE = re.compile(r"[-+]?\d*\.?\d+(?:[eE][-+]?\d+)?")
 ML_RE = re.compile(r"^ml(\d+)$")
 SAME_SPOT = 0.01                                                     # m: lights closer than this share one flare
@@ -224,6 +229,39 @@ def parity_pass(model: Model, base: Model, units: dict[str, Unit], vanilla: dict
         notes.append(f"parity {show(before)} -> {show(after)} (base {show(want)}): {model.rel} [{variant}]  {'; '.join(steps)}")
 
 
+def flare_mismatches(model: Model, units: dict[str, Unit]) -> list[tuple[int, dict, re.Match, set[str]]]:
+    """Street-lamp flare locators whose colour letter is not one of the light colours on the same part.
+    -> (part index, entry, match of the flare's unit name, the part's light colour letters)."""
+    out = []
+    for pi, part in enumerate(model.parts):
+        letters = set()
+        for e in part:
+            u = unit_of(units, e["hookup"]) if e["hookup"] else None
+            if u and u.is_light and (m := LIGHT_COLOUR_RE.search(name_of(e["hookup"]))):
+                letters.add(m.group(1))
+        if not letters:
+            continue
+        for e in part:
+            m = STREET_FLARE_RE.match(name_of(e["hookup"])) if e["hookup"] else None
+            if m and m.group(1) not in letters:
+                out.append((pi, e, m, letters))
+    return out
+
+
+def colour_pass(model: Model, units: dict[str, Unit], report: Counter, notes: list[str]) -> None:
+    """A street-lamp flare takes the colour of the light on its part. A part lit in two colours is left to the check."""
+    for pi, e, m, letters in flare_mismatches(model, units):
+        if len(letters) != 1:
+            continue
+        old = name_of(e["hookup"])
+        new = FLARE_UNIT.format(next(iter(letters))) + m.group(2)
+        if new not in units or not units[new].sprite:
+            raise ValueError(f"{model.rel}: flare unit {new} is not defined with a sprite")
+        e["hookup"] = new + e["hookup"][len(old):]
+        report["lamp flares set to their light's colour"] += 1
+        notes.append(f"flare colour {old} -> {new}: {model.rel} part {model.part_names[pi]}")
+
+
 def is_sprite(units: dict[str, Unit], entry: dict) -> bool:
     u = unit_of(units, entry["hookup"])
     return bool(u and u.sprite)
@@ -321,6 +359,7 @@ def generate(base: Path, bf: Path, units: dict[str, Unit], vanilla: dict[str, Un
         report["lamp models read"] += 1
         if from_bf:
             parity_pass(model, Model(base, rel), units, vanilla, report, notes)
+        colour_pass(model, units, report, notes)
         flare_pass(model, units, report, notes)
         models[rel] = model
         if not model.changed():
@@ -335,4 +374,8 @@ def generate(base: Path, bf: Path, units: dict[str, Unit], vanilla: dict[str, Un
     below = check_parity(models, base, units, vanilla)
     if below:
         raise ValueError("lamp variants darker than the base game:\n  " + "\n  ".join(below))
+    wrong = [f"{rel} part {m.part_names[pi]}: {name_of(e['hookup'])} beside light colour {sorted(letters)}"
+             for rel, m in models.items() for pi, e, _match, letters in flare_mismatches(m, units)]
+    if wrong:
+        raise ValueError("street-lamp flares of another colour than their light:\n  " + "\n  ".join(wrong))
     return out

@@ -18,7 +18,7 @@ model + scaling). Lights and flares BF has no precedent for stay vanilla.
 Floors (ADR-0003): a unit's `range`, `cut_range`, `inner_angle` and `outer_angle` are never below the base game's.
 
 Module `lamp_models` (ADR-0003, tools/lamp_models.py): patched `.pmg` copies of lamp models - a flare on lamps
-that have none, and no lamp variant darker than the base model.
+that have none, no lamp variant darker than the base model, and a street-lamp flare in the colour of its light.
 
 ETS2 replaces whole files, so an output file carries every BF value; lines are edited in place (value
 token only) and line endings stay BF's. A file equal to its source is not written. Re-run after every game
