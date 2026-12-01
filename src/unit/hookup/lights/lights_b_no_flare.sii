@@ -29,7 +29,7 @@ light_source : light.b.4m.no.flare
 light_source : light.b.5m.no.flare
 {
 	setup: lumen_hue_saturation
-	ambient_color: (0.1, 220, 40)
+	ambient_color: (2.5, 220, 40)
 	diffuse_color: (1000, 210, 20)
 	specular_color: (1000, 210, 20)
 
@@ -42,7 +42,7 @@ light_source : light.b.5m.no.flare
 light_source : light.b.6m.no.flare
 {
 	setup: lumen_hue_saturation
-	ambient_color: (0.1, 220, 40)
+	ambient_color: (2.5, 220, 40)
 	diffuse_color: (1400, 210, 20)
 	specular_color: (1400, 210, 20)
 
@@ -55,7 +55,7 @@ light_source : light.b.6m.no.flare
 light_source : light.b.7m.no.flare
 {
 	setup: lumen_hue_saturation
-	ambient_color: (0.1, 220, 40)
+	ambient_color: (2.5, 220, 40)
 	diffuse_color: (1400, 210, 20)
 	specular_color: (1400, 210, 20)
 
@@ -68,7 +68,7 @@ light_source : light.b.7m.no.flare
 light_source : light.b.9m.no.flare
 {
 	setup: lumen_hue_saturation
-	ambient_color: (0.1, 220, 40)
+	ambient_color: (2.5, 220, 40)
 	diffuse_color: (2200, 210, 20)
 	specular_color: (2200, 210, 20)
 
@@ -81,7 +81,7 @@ light_source : light.b.9m.no.flare
 light_source : light.b.11m.no.flare
 {
 	setup: lumen_hue_saturation
-	ambient_color: (0.1, 220, 40)
+	ambient_color: (2.5, 220, 40)
 	diffuse_color: (2600, 210, 20)
 	specular_color: (2600, 210, 20)
 
@@ -94,7 +94,7 @@ light_source : light.b.11m.no.flare
 light_source : light.b.13m.no.flare
 {
 	setup: lumen_hue_saturation
-	ambient_color: (0.1, 220, 40)
+	ambient_color: (2.5, 220, 40)
 	diffuse_color: (3000, 210, 20)
 	specular_color: (3000, 210, 20)
 
@@ -107,7 +107,7 @@ light_source : light.b.13m.no.flare
 light_source : light.b.15m.no.flare
 {
 	setup: lumen_hue_saturation
-	ambient_color: (0.1, 220, 40)
+	ambient_color: (2.5, 220, 40)
 	diffuse_color: (3500, 210, 20)
 	specular_color: (3500, 210, 20)
 
@@ -120,7 +120,7 @@ light_source : light.b.15m.no.flare
 light_source : light.b.17m.no.flare
 {
 	setup: lumen_hue_saturation
-	ambient_color: (0.1, 220, 40)
+	ambient_color: (2.5, 220, 40)
 	diffuse_color: (3800, 210, 20)
 	specular_color: (3800, 210, 20)
 
@@ -133,7 +133,7 @@ light_source : light.b.17m.no.flare
 light_source : light.b.20m.no.flare
 {
 	setup: lumen_hue_saturation
-	ambient_color: (0.1, 220, 40)
+	ambient_color: (2.5, 220, 40)
 	diffuse_color: (4400, 210, 20)
 	specular_color: (4400, 210, 20)
 
@@ -146,7 +146,7 @@ light_source : light.b.20m.no.flare
 light_source : light.b.25m.no.flare
 {
 	setup: lumen_hue_saturation
-	ambient_color: (0.1, 220, 40)
+	ambient_color: (2.5, 220, 40)
 	diffuse_color: (5700, 210, 20)
 	specular_color: (5700, 210, 20)
 

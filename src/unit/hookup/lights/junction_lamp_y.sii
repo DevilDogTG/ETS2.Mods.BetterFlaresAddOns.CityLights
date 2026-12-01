@@ -3,7 +3,7 @@ SiiNunit
 light_source : junction.lamp.y.5m
 {
 	setup: lumen_hue_saturation
-	ambient_color: (0.1, 34, 90)
+	ambient_color: (5, 34, 90)
 	diffuse_color: (1800, 36, 82)
 	specular_color: (1800, 36, 82)
 
@@ -23,7 +23,7 @@ light_source : junction.lamp.y.5m
 light_source : junction.lamp.y.7m
 {
 	setup: lumen_hue_saturation
-	ambient_color: (0.1, 34, 90)
+	ambient_color: (5, 34, 90)
 	diffuse_color: (4000, 36, 82)
 	specular_color: (4000, 36, 82)
 
@@ -43,7 +43,7 @@ light_source : junction.lamp.y.7m
 light_source : junction.lamp.y.9m
 {
 	setup: lumen_hue_saturation
-	ambient_color: (0.1, 34, 90)
+	ambient_color: (5, 34, 90)
 	diffuse_color: (5000, 36, 82)
 	specular_color: (5000, 36, 82)
 
@@ -83,7 +83,7 @@ light_source : junction.lamp.y.11m #small US street lamp
 light_source : junction.lamp.y.13m
 {
 	setup: lumen_hue_saturation
-	ambient_color: (0.1, 34, 90)
+	ambient_color: (4, 34, 90)
 	diffuse_color: (5600, 36, 82)
 	specular_color: (5600, 36, 82)
 
@@ -123,7 +123,7 @@ light_source : junction.lamp.y.15m #big double US street lamp
 light_source : junction.lamp.y.17m
 {
 	setup: lumen_hue_saturation
-	ambient_color: (0.1, 34, 90)
+	ambient_color: (4, 34, 90)
 	diffuse_color: (6700, 36, 82)
 	specular_color: (6700, 36, 82)
 
@@ -143,7 +143,7 @@ light_source : junction.lamp.y.17m
 light_source : junction.lamp.y.20m
 {
 	setup: lumen_hue_saturation
-	ambient_color: (0.1, 34, 90)
+	ambient_color: (4, 34, 90)
 	diffuse_color: (14100, 36, 82)
 	specular_color: (14100, 36, 82)
 

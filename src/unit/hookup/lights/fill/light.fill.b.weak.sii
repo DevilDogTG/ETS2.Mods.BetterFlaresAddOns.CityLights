@@ -4,7 +4,7 @@ SiiNunit
 light_source : light.fill.b.weak.fadelong.5m
 {
 	setup: lux_hue_saturation
-        ambient_color: (0.1, 220, 40)
+        ambient_color: (0.25, 220, 40)
         diffuse_color: (5, 210, 20)
 
 	type: point
@@ -14,7 +14,7 @@ light_source : light.fill.b.weak.fadelong.5m
 light_source : light.fill.b.weak.fadelong.10m
 {
 	setup: lux_hue_saturation
-        ambient_color: (0.1, 220, 40)
+        ambient_color: (0.25, 220, 40)
         diffuse_color: (5, 210, 20)
 
 	type: point
@@ -24,7 +24,7 @@ light_source : light.fill.b.weak.fadelong.10m
 light_source : light.fill.b.weak.fadelong.15m
 {
 	setup: lux_hue_saturation
-        ambient_color: (0.1, 220, 40)
+        ambient_color: (0.25, 220, 40)
         diffuse_color: (4, 210, 20)
 
 	type: point
@@ -34,7 +34,7 @@ light_source : light.fill.b.weak.fadelong.15m
 light_source : light.fill.b.weak.fadelong.20m
 {
 	setup: lux_hue_saturation
-        ambient_color: (0.1, 220, 40)
+        ambient_color: (0.25, 220, 40)
         diffuse_color: (4, 210, 20)
 
 	type: point
@@ -44,7 +44,7 @@ light_source : light.fill.b.weak.fadelong.20m
 light_source : light.fill.b.weak.fadelong.30m 
 {
 	setup: lux_hue_saturation
-        ambient_color: (0.1, 220, 40)
+        ambient_color: (0.25, 220, 40)
         diffuse_color: (3.5, 210, 20)
 
 	type: point
@@ -54,7 +54,7 @@ light_source : light.fill.b.weak.fadelong.30m
 light_source : light.fill.b.weak.fadelong.40m 
 {
 	setup: lux_hue_saturation
-        ambient_color: (0.1, 220, 40)
+        ambient_color: (0.25, 220, 40)
         diffuse_color: (3.5, 210, 20)
 
 	type: point
@@ -64,7 +64,7 @@ light_source : light.fill.b.weak.fadelong.40m
 light_source : light.fill.b.weak.fadelong.60m 
 {
 	setup: lux_hue_saturation
-        ambient_color: (0.1, 220, 40)
+        ambient_color: (0.25, 220, 40)
         diffuse_color: (3.5, 210, 20)
 
 	type: point
@@ -74,7 +74,7 @@ light_source : light.fill.b.weak.fadelong.60m
 light_source : light.fill.b.weak.fadeshort.10m
 {
 	setup: lux_hue_saturation
-        ambient_color: (0.1, 220, 40)
+        ambient_color: (0.25, 220, 40)
         diffuse_color: (5, 210, 20)
 
 	type: point
@@ -86,7 +86,7 @@ light_source : light.fill.b.weak.fadeshort.10m
 light_source : light.fill.b.weak.fadeshort.15m
 {
 	setup: lux_hue_saturation
-        ambient_color: (0.1, 220, 40)
+        ambient_color: (0.25, 220, 40)
         diffuse_color: (4, 210, 20)
 
 	type: point
@@ -98,7 +98,7 @@ light_source : light.fill.b.weak.fadeshort.15m
 light_source : light.fill.b.weak.fadeshort.20m
 {
 	setup: lux_hue_saturation
-        ambient_color: (0.1, 220, 40)
+        ambient_color: (0.25, 220, 40)
         diffuse_color: (4, 210, 20)
 
 	type: point
@@ -110,7 +110,7 @@ light_source : light.fill.b.weak.fadeshort.20m
 light_source : light.fill.b.weak.fadeshort.30m 
 {
 	setup: lux_hue_saturation
-        ambient_color: (0.1, 220, 40)
+        ambient_color: (0.25, 220, 40)
         diffuse_color: (3.5, 210, 20)
 
 	type: point
@@ -122,7 +122,7 @@ light_source : light.fill.b.weak.fadeshort.30m
 light_source : light.fill.b.weak.fadeshort.40m 
 {
 	setup: lux_hue_saturation
-        ambient_color: (0.1, 220, 40)
+        ambient_color: (0.25, 220, 40)
         diffuse_color: (3.5, 210, 20)
 
 	type: point
@@ -134,7 +134,7 @@ light_source : light.fill.b.weak.fadeshort.40m
 light_source : light.fill.b.weak.fadeshort.60m 
 {
 	setup: lux_hue_saturation
-        ambient_color: (0.1, 220, 40)
+        ambient_color: (0.25, 220, 40)
         diffuse_color: (3.5, 210, 20)
 
 	type: point
@@ -146,7 +146,7 @@ light_source : light.fill.b.weak.fadeshort.60m
 light_source : light.fill.b.weak.fadelong.5m.always
 {
 	setup: lux_hue_saturation
-        ambient_color: (0.1, 220, 40)
+        ambient_color: (0.25, 220, 40)
         diffuse_color: (5, 210, 20)
 
 	type: point
@@ -157,7 +157,7 @@ light_source : light.fill.b.weak.fadelong.5m.always
 light_source : light.fill.b.weak.fadelong.10m.always
 {
 	setup: lux_hue_saturation
-        ambient_color: (0.1, 220, 40)
+        ambient_color: (0.25, 220, 40)
         diffuse_color: (5, 210, 20)
 
 	type: point
@@ -168,7 +168,7 @@ light_source : light.fill.b.weak.fadelong.10m.always
 light_source : light.fill.b.weak.fadelong.15m.always
 {
 	setup: lux_hue_saturation
-        ambient_color: (0.1, 220, 40)
+        ambient_color: (0.25, 220, 40)
         diffuse_color: (4, 210, 20)
 
 	type: point
@@ -179,7 +179,7 @@ light_source : light.fill.b.weak.fadelong.15m.always
 light_source : light.fill.b.weak.fadelong.20m.always
 {
 	setup: lux_hue_saturation
-        ambient_color: (0.1, 220, 40)
+        ambient_color: (0.25, 220, 40)
         diffuse_color: (4, 210, 20)
 
 	type: point
@@ -190,7 +190,7 @@ light_source : light.fill.b.weak.fadelong.20m.always
 light_source : light.fill.b.weak.fadelong.30m.always 
 {
 	setup: lux_hue_saturation
-        ambient_color: (0.1, 220, 40)
+        ambient_color: (0.25, 220, 40)
         diffuse_color: (3.5, 210, 20)
 
 	type: point
@@ -201,7 +201,7 @@ light_source : light.fill.b.weak.fadelong.30m.always
 light_source : light.fill.b.weak.fadelong.40m.always 
 {
 	setup: lux_hue_saturation
-        ambient_color: (0.1, 220, 40)
+        ambient_color: (0.25, 220, 40)
         diffuse_color: (3.5, 210, 20)
 
 	type: point
@@ -212,7 +212,7 @@ light_source : light.fill.b.weak.fadelong.40m.always
 light_source : light.fill.b.weak.fadelong.60m.always 
 {
 	setup: lux_hue_saturation
-        ambient_color: (0.1, 220, 40)
+        ambient_color: (0.25, 220, 40)
         diffuse_color: (3.5, 210, 20)
 
 	type: point
@@ -223,7 +223,7 @@ light_source : light.fill.b.weak.fadelong.60m.always
 light_source : light.fill.b.weak.fadeshort.10m.always
 {
 	setup: lux_hue_saturation
-        ambient_color: (0.1, 220, 40)
+        ambient_color: (0.25, 220, 40)
         diffuse_color: (5, 210, 20)
 
 	type: point
@@ -236,7 +236,7 @@ light_source : light.fill.b.weak.fadeshort.10m.always
 light_source : light.fill.b.weak.fadeshort.15m.always
 {
 	setup: lux_hue_saturation
-        ambient_color: (0.1, 220, 40)
+        ambient_color: (0.25, 220, 40)
         diffuse_color: (4, 210, 20)
 
 	type: point
@@ -249,7 +249,7 @@ light_source : light.fill.b.weak.fadeshort.15m.always
 light_source : light.fill.b.weak.fadeshort.20m.always
 {
 	setup: lux_hue_saturation
-        ambient_color: (0.1, 220, 40)
+        ambient_color: (0.25, 220, 40)
         diffuse_color: (4, 210, 20)
 
 	type: point
@@ -262,7 +262,7 @@ light_source : light.fill.b.weak.fadeshort.20m.always
 light_source : light.fill.b.weak.fadeshort.30m.always 
 {
 	setup: lux_hue_saturation
-        ambient_color: (0.1, 220, 40)
+        ambient_color: (0.25, 220, 40)
         diffuse_color: (3.5, 210, 20)
 
 	type: point
@@ -275,7 +275,7 @@ light_source : light.fill.b.weak.fadeshort.30m.always
 light_source : light.fill.b.weak.fadeshort.40m.always 
 {
 	setup: lux_hue_saturation
-        ambient_color: (0.1, 220, 40)
+        ambient_color: (0.25, 220, 40)
         diffuse_color: (3.5, 210, 20)
 
 	type: point
@@ -288,7 +288,7 @@ light_source : light.fill.b.weak.fadeshort.40m.always
 light_source : light.fill.b.weak.fadeshort.60m.always 
 {
 	setup: lux_hue_saturation
-        ambient_color: (0.1, 220, 40)
+        ambient_color: (0.25, 220, 40)
         diffuse_color: (3.5, 210, 20)
 
 	type: point

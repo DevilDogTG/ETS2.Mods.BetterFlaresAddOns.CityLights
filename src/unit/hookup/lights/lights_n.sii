@@ -43,7 +43,7 @@ light_source : light.n.4m #N2
 light_source : light.n.5m
 {
 	setup: lumen_hue_saturation
-	ambient_color: (0.1, 40, 50)
+	ambient_color: (2.5, 40, 50)
 	diffuse_color: (1000, 50, 15)
 	specular_color: (1000, 50, 15)
 
@@ -63,7 +63,7 @@ light_source : light.n.5m
 light_source : light.n.6m
 {
 	setup: lumen_hue_saturation
-	ambient_color: (0.1, 40, 50)
+	ambient_color: (2.5, 40, 50)
 	diffuse_color: (1400, 50, 15)
 	specular_color: (1400, 50, 15)
 
@@ -83,7 +83,7 @@ light_source : light.n.6m
 light_source : light.n.7m
 {
 	setup: lumen_hue_saturation
-	ambient_color: (0.1, 40, 50)
+	ambient_color: (2.5, 40, 50)
 	diffuse_color: (1400, 50, 15)
 	specular_color: (1400, 50, 15)
 
@@ -103,7 +103,7 @@ light_source : light.n.7m
 light_source : light.n.9m
 {
 	setup: lumen_hue_saturation
-	ambient_color: (0.1, 40, 50)
+	ambient_color: (2.5, 40, 50)
 	diffuse_color: (2800, 50, 15)
 	specular_color: (2800, 50, 15)
 
@@ -123,7 +123,7 @@ light_source : light.n.9m
 light_source : light.n.10m
 {
 	setup: lumen_hue_saturation
-	ambient_color: (0.1, 40, 50)
+	ambient_color: (2.5, 40, 50)
 	diffuse_color: (5700, 50, 15)
 	specular_color: (5700, 50, 15)
 
@@ -145,7 +145,7 @@ light_source : light.n.10m
 light_source : light.n.10.5m.angled20
 {
 	setup: lumen_hue_saturation
-	ambient_color: (0.1, 40, 50)
+	ambient_color: (2.5, 40, 50)
 	diffuse_color: (7000, 50, 15)
 	specular_color: (7000, 50, 15)
 
@@ -167,7 +167,7 @@ light_source : light.n.10.5m.angled20
 light_source : light.n.11m
 {
 	setup: lumen_hue_saturation
-	ambient_color: (0.1, 40, 50)
+	ambient_color: (2.5, 40, 50)
 	diffuse_color: (4000, 50, 15)
 	specular_color: (4000, 50, 15)
 
@@ -187,7 +187,7 @@ light_source : light.n.11m
 light_source : light.n.13m
 {
 	setup: lumen_hue_saturation
-	ambient_color: (0.1, 40, 50)
+	ambient_color: (2.5, 40, 50)
 	diffuse_color: (5600, 50, 15)
 	specular_color: (5600, 50, 15)
 
@@ -207,7 +207,7 @@ light_source : light.n.13m
 light_source : light.n.15m
 {
 	setup: lumen_hue_saturation
-	ambient_color: (0.1, 40, 50)
+	ambient_color: (2.5, 40, 50)
 	diffuse_color: (7500, 50, 15)
 	specular_color: (7500, 50, 15)
 
@@ -229,7 +229,7 @@ light_source : light.n.15m
 light_source : light.n.17m
 {
 	setup: lumen_hue_saturation
-	ambient_color: (0.1, 40, 50)
+	ambient_color: (2.5, 40, 50)
 	diffuse_color: (9800, 50, 15)
 	specular_color: (9800, 50, 15)
 
@@ -249,7 +249,7 @@ light_source : light.n.17m
 light_source : light.n.20m
 {
 	setup: lumen_hue_saturation
-	ambient_color: (0.1, 40, 50)
+	ambient_color: (2.5, 40, 50)
 	diffuse_color: (16100, 50, 15)
 	specular_color: (16100, 50, 15)
 
@@ -269,7 +269,7 @@ light_source : light.n.20m
 light_source : light.n.25m
 {
 	setup: lumen_hue_saturation
-	ambient_color: (0.1, 40, 50)
+	ambient_color: (2.5, 40, 50)
 	diffuse_color: (33300, 50, 15)
 	specular_color: (33300, 50, 15)
 

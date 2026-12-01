@@ -3,7 +3,7 @@ SiiNunit
 light_source : gas.st.lamp.n.5m
 {
 	setup: lumen_hue_saturation
-	ambient_color: (0.1, 40, 50)
+	ambient_color: (0.4, 40, 50)
 	diffuse_color: (2100, 50, 15)
 	specular_color: (2100, 50, 15)
 
@@ -16,7 +16,7 @@ light_source : gas.st.lamp.n.5m
 light_source : gas.st.lamp.n.6m
 {
 	setup: lumen_hue_saturation
-	ambient_color: (0.1, 40, 50)
+	ambient_color: (0.4, 40, 50)
 	diffuse_color: (2600, 50, 15)
 	specular_color: (2600, 50, 15)
 
@@ -29,7 +29,7 @@ light_source : gas.st.lamp.n.6m
 light_source : gas.st.fill.n.15m
 {
 	setup: lux_hue_saturation
-	ambient_color: (0.1, 40, 50)
+	ambient_color: (0.2, 40, 50)
 	diffuse_color: (9, 50, 15)
 
 	type: point
@@ -39,7 +39,7 @@ light_source : gas.st.fill.n.15m
 light_source : gas.st.fill.n.60m 
 {
 	setup: lux_hue_saturation
-	ambient_color: (0.1, 50, 80)
+	ambient_color: (0.25, 50, 80)
 	diffuse_color: (14, 50, 15)
 
 	type: point
@@ -49,7 +49,7 @@ light_source : gas.st.fill.n.60m
 light_source : gas.st.fill.g.20m
 {
 	setup: lux_hue_saturation
-	ambient_color: (0.1, 148, 72)
+	ambient_color: (0.15, 148, 72)
 	diffuse_color: (5, 148, 72)
 
 	type: point
@@ -59,7 +59,7 @@ light_source : gas.st.fill.g.20m
 light_source : gas.st.fill.r.20m
 {
 	setup: lux_hue_saturation
-	ambient_color: (0.1, 0, 56)
+	ambient_color: (0.15, 0, 56)
 	diffuse_color: (5, 0, 56)
 
 	type: point

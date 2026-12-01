@@ -3,7 +3,7 @@ SiiNunit
 light_source : heigh8m.lamp.light
 {
 	setup: lumen_hue_saturation
-	ambient_color: (0.1, 40, 80)
+	ambient_color: (0.5, 40, 80)
 	diffuse_color: (5100, 45, 55)
 	specular_color: (5100, 45, 55)
 

@@ -3,7 +3,7 @@ SiiNunit
 light_source : light.y.3m
 {
 	setup: lumen_hue_saturation
-	ambient_color: (0.1, 34, 90)
+	ambient_color: (2.5, 34, 90)
 	diffuse_color: (500, 36, 82)
 	specular_color: (500, 36, 82)
 
@@ -23,7 +23,7 @@ light_source : light.y.3m
 light_source : light.y.5m
 {
 	setup: lumen_hue_saturation
-	ambient_color: (0.1, 34, 90)
+	ambient_color: (2.5, 34, 90)
 	diffuse_color: (900, 36, 82)
 	specular_color: (900, 36, 82)
 
@@ -43,7 +43,7 @@ light_source : light.y.5m
 light_source : light.y.7m
 {
 	setup: lumen_hue_saturation
-	ambient_color: (0.1, 34, 90)
+	ambient_color: (2.5, 34, 90)
 	diffuse_color: (1200, 36, 82)
 	specular_color: (1200, 36, 82)
 
@@ -63,7 +63,7 @@ light_source : light.y.7m
 light_source : light.y.8m
 {
 	setup: lumen_hue_saturation
-	ambient_color: (0.1, 34, 90)
+	ambient_color: (2.5, 34, 90)
 	diffuse_color: (2300, 36, 82)
 	specular_color: (2300, 36, 82)
 
@@ -83,7 +83,7 @@ light_source : light.y.8m
 light_source : light.y.9m
 {
 	setup: lumen_hue_saturation
-	ambient_color: (0.1, 34, 90)
+	ambient_color: (0.5, 34, 90)
 	diffuse_color: (4400, 36, 82)
 	specular_color: (4400, 36, 82)
 
@@ -104,7 +104,7 @@ light_source : light.y.9m
 light_source : light.y.9m.half
 {
 	setup: lumen_hue_saturation
-	ambient_color: (0.1, 34, 90)
+	ambient_color: (0.5, 34, 90)
 	diffuse_color: (2200, 36, 82)
 	specular_color: (2200, 36, 82)
 
@@ -125,7 +125,7 @@ light_source : light.y.9m.half
 light_source : light.y.9m.angled15
 {
 	setup: lumen_hue_saturation
-	ambient_color: (0.1, 34, 90)
+	ambient_color: (0.5, 34, 90)
 	diffuse_color: (4100, 36, 82)
 	specular_color: (4100, 36, 82)
 
@@ -146,7 +146,7 @@ light_source : light.y.9m.angled15
 light_source : light.y.9.5m.angled15
 {
 	setup: lumen_hue_saturation
-	ambient_color: (0.1, 34, 90)
+	ambient_color: (0.5, 34, 90)
 	diffuse_color: (3000, 36, 82)
 	specular_color: (3000, 36, 82)
 
@@ -167,7 +167,7 @@ light_source : light.y.9.5m.angled15
 light_source : light.y.9m.24
 {
 	setup: lumen_hue_saturation
-	ambient_color: (0.1, 34, 90)
+	ambient_color: (2.5, 34, 90)
 	diffuse_color: (1900, 36, 82)
 	specular_color: (1900, 36, 82)
 
@@ -188,7 +188,7 @@ light_source : light.y.9m.24
 light_source : light.y.10m
 {
 	setup: lumen_hue_saturation
-	ambient_color: (0.1, 34, 90)
+	ambient_color: (1, 34, 90)
 	diffuse_color: (5700, 36, 82)
 	specular_color: (5700, 36, 82)
 
@@ -210,7 +210,7 @@ light_source : light.y.10m
 light_source : light.y.10m.angled12
 {
 	setup: lumen_hue_saturation
-	ambient_color: (0.1, 34, 90)
+	ambient_color: (1, 34, 90)
 	diffuse_color: (5300, 36, 82)
 	specular_color: (5300, 36, 82)
 
@@ -232,7 +232,7 @@ light_source : light.y.10m.angled12
 light_source : light.y.10.5m.angled20
 {
 	setup: lumen_hue_saturation
-	ambient_color: (0.1, 34, 90)
+	ambient_color: (1, 34, 90)
 	diffuse_color: (7000, 36, 82)
 	specular_color: (7000, 36, 82)
 
@@ -254,7 +254,7 @@ light_source : light.y.10.5m.angled20
 light_source : light.y.11m
 {
 	setup: lumen_hue_saturation
-	ambient_color: (0.1, 34, 90)
+	ambient_color: (1, 34, 90)
 	diffuse_color: (6900, 36, 82)
 	specular_color: (6900, 36, 82)
 
@@ -276,7 +276,7 @@ light_source : light.y.11m
 light_source : light.y.11m.angled20
 {
 	setup: lumen_hue_saturation
-	ambient_color: (0.1, 34, 90)
+	ambient_color: (1, 34, 90)
 	diffuse_color: (7400, 36, 82)
 	specular_color: (7400, 36, 82)
 
@@ -298,7 +298,7 @@ light_source : light.y.11m.angled20
 light_source : ibe.tunnel.always.on.light
 {
 	setup: lumen_hue_saturation
-	ambient_color: (0.1, 34, 90)
+	ambient_color: (0.5, 34, 90)
 	diffuse_color: (3500, 36, 82)
 	specular_color: (3500, 36, 82)
 
@@ -314,7 +314,7 @@ light_source : ibe.tunnel.always.on.light
 light_source : ibe.tunnel2.always.on.light
 {
 	setup: lumen_hue_saturation
-	ambient_color: (0.1, 34, 90)
+	ambient_color: (0.5, 34, 90)
 	diffuse_color: (900, 36, 82)
 	specular_color: (900, 36, 82)
 
@@ -337,7 +337,7 @@ light_source : ibe.tunnel2.always.on.light
 light_source : ibe.tunnel3.always.on.light
 {
 	setup: lumen_hue_saturation
-	ambient_color: (0.1, 34, 90)
+	ambient_color: (0.5, 34, 90)
 	diffuse_color: (1800, 36, 82)
 	specular_color: (1800, 36, 82)
 
@@ -360,7 +360,7 @@ light_source : ibe.tunnel3.always.on.light
 light_source : ibe.tunnel3hw3ow.always.on.light
 {
 	setup: lumen_hue_saturation
-	ambient_color: (0.1, 34, 90)
+	ambient_color: (0.5, 34, 90)
 	diffuse_color: (1800, 36, 82)
 	specular_color: (1800, 36, 82)
 	range: 13
@@ -382,7 +382,7 @@ light_source : ibe.tunnel3hw3ow.always.on.light
 light_source : ibe.tunnel3hw1ow.always.on.light
 {
 	setup: lumen_hue_saturation
-	ambient_color: (0.1, 34, 90)
+	ambient_color: (0.5, 34, 90)
 	diffuse_color: (1800, 36, 82)
 	specular_color: (1800, 36, 82)
 
@@ -405,7 +405,7 @@ light_source : ibe.tunnel3hw1ow.always.on.light
 light_source : ibe.tunnelVigo.always.on.light
 {
 	setup: lumen_hue_saturation
-	ambient_color: (0.1, 34, 90)
+	ambient_color: (0.5, 34, 90)
 	diffuse_color: (1700, 36, 82)
 	specular_color: (1700, 36, 82)
 
@@ -421,7 +421,7 @@ light_source : ibe.tunnelVigo.always.on.light
 light_source : ibe.tunnRound1.always.on.light
 {
 	setup: lumen_hue_saturation
-	ambient_color: (0.1, 34, 90)
+	ambient_color: (0.5, 34, 90)
 	diffuse_color: (2400, 36, 82)
 	specular_color: (2400, 36, 82)
 
@@ -444,7 +444,7 @@ light_source : ibe.tunnRound1.always.on.light
 light_source : ibe.tunnRound2.always.on.light
 {
 	setup: lumen_hue_saturation
-	ambient_color: (0.1, 34, 90)
+	ambient_color: (0.5, 34, 90)
 	diffuse_color: (2400, 36, 82)
 	specular_color: (2400, 36, 82)
 
@@ -467,7 +467,7 @@ light_source : ibe.tunnRound2.always.on.light
 light_source : ibe.tunnRound3.always.on.light
 {
 	setup: lumen_hue_saturation
-	ambient_color: (0.1, 34, 90)
+	ambient_color: (0.5, 34, 90)
 	diffuse_color: (2400, 36, 82)
 	specular_color: (2400, 36, 82)
 
@@ -490,7 +490,7 @@ light_source : ibe.tunnRound3.always.on.light
 light_source : light.y.13m
 {
 	setup: lumen_hue_saturation
-	ambient_color: (0.1, 34, 90)
+	ambient_color: (2.5, 34, 90)
 	diffuse_color: (9500, 36, 82)
 	specular_color: (9500, 36, 82)
 
@@ -510,7 +510,7 @@ light_source : light.y.13m
 light_source : light.y.13m.angled15
 {
 	setup: lumen_hue_saturation
-	ambient_color: (0.1, 34, 90)
+	ambient_color: (2.5, 34, 90)
 	diffuse_color: (7400, 36, 82)
 	specular_color: (7400, 36, 82)
 
@@ -532,7 +532,7 @@ light_source : light.y.13m.angled15
 light_source : light.y.13m.half
 {
 	setup: lumen_hue_saturation
-	ambient_color: (0.1, 34, 90)
+	ambient_color: (2.5, 34, 90)
 	diffuse_color: (5400, 36, 82)
 	specular_color: (5400, 36, 82)
 
@@ -554,7 +554,7 @@ light_source : light.y.13m.half
 light_source : light.y.15m
 {
 	setup: lumen_hue_saturation
-	ambient_color: (0.1, 34, 90)
+	ambient_color: (2.5, 34, 90)
 	diffuse_color: (12000, 36, 82)
 	specular_color: (12000, 36, 82)
 
@@ -574,7 +574,7 @@ light_source : light.y.15m
 light_source : light.y.17m
 {
 	setup: lumen_hue_saturation
-	ambient_color: (0.1, 34, 90)
+	ambient_color: (2.5, 34, 90)
 	diffuse_color: (16000, 36, 82)
 	specular_color: (16000, 36, 82)
 
@@ -594,7 +594,7 @@ light_source : light.y.17m
 light_source : light.y.20m
 {
 	setup: lumen_hue_saturation
-	ambient_color: (0.1, 34, 90)
+	ambient_color: (2.5, 34, 90)
 	diffuse_color: (21400, 36, 82)
 	specular_color: (21400, 36, 82)
 
@@ -614,7 +614,7 @@ light_source : light.y.20m
 light_source : light.y.25m
 {
 	setup: lumen_hue_saturation
-	ambient_color: (0.1, 34, 90)
+	ambient_color: (2.5, 34, 90)
 	diffuse_color: (33300, 36, 82)
 	specular_color: (33300, 36, 82)
 

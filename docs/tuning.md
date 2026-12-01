@@ -4,6 +4,7 @@ Levers live at the top of `tools/generate_citylights.py` (`LEVERS`). One lever g
 logged here with its values and the in-game verdict. At release this becomes the Tx table of released values.
 
 Released: **1.1.0** ships the T4 values (dev.1); **1.0.0** shipped the T3 values (dev.3, all three rounds passed).
+In test: **1.2.0-dev.1** (T5).
 
 | Round | Build | Lever group | Values | What to check | Verdict |
 |---|---|---|---|---|---|
@@ -12,6 +13,21 @@ Released: **1.1.0** ships the T4 values (dev.1); **1.0.0** shipped the T3 values
 | T2 | 1.0.0-dev.2 | env sprites + BF Base restore | `env` on (BF sprite table on untouched env flares), restore widened to BF Base; T1 levers unchanged | Photographer camera flash, plane / obstruction lights, green lamps, roadwork orange blinkers; restored fills from T1 (København depot, garage) | **Pass** (2026-11-21, checked on dev.3, which carries T2 unchanged). Lit: lighthouse `flare.model.plane.blink` (blinks); `flare.model.green` on the Þórshöfn statue, both lake/harbour steamers and both military ships; restored fills in the København underground depot, Helsinki bus station, Eindhoven museum and a player garage. Not seen: photographer flash (crowd movers and Special Transport cutscenes only) and jet flyover plane lights (mover). `orange.blink2-5` are on no 1.62 model, log check only |
 | T3 | 1.0.0-dev.3 | `tr_light_flares.sii` restore | restore covers BF Base's `tr_light_flares.sii` (TrafficLights deprecated); twin rule; T2 levers unchanged | T2's points still open; `flare.traffic.white.rh` is used by no 1.62 model (scan 2026-11-21: only `white.r`, 8 tram signals), so it is a log check only; normal and tram traffic lights unchanged | **Pass** (2026-11-21). Two night runs with the console camera, dev.3 only; log clean (no light, flare, hookup or model warnings). Street lamps lit; one traffic signal seen lit from a distance; tram signals not visited |
 | T4 | 1.1.0-dev.1 | lamp models + floors | `lamps` on (flares on bare lamps, light parity), `reach` on, `cone` on; T3 levers unchanged | The Iberian motorway stretch of the report (`lamp_02_ibe`: flare on every lamp); a T-shape parity lamp; a gas station and a junction (cone: pool as wide as vanilla); a lamp Better Flares re-hooks, e.g. `lamp_01_ger` (cone on an already bright lamp: too bright?); log clean (no hookup / model warnings). Spots: plan report `t4-test-spots.md` | **Pass** (2026-12-01). Night drive on Iberian motorways, 30 Nov, dev.1 only (1 h 20 min): looks right; a lit junction shows a flare on every lamp; log clean (no lamp model, hookup, locator, variant or flare line; mounted above all BF packs). `cone` stays on. The spot list was not visited one by one: the T-shape and formerly unlit parity lamps, `tollgate_lamp_no_light`, `port_lamp` and the five not-judged variants are covered by the generator's checks and the log only |
+| T5 | 1.2.0-dev.1 | ambient | `ambient` 0.5 (`ambient_color` strength = max(BF, 0.5 x base game)); T4 levers unchanged | Same spot with 1.1.0 and with dev.1 (screenshot pairs): fill-lit interiors first (København underground depot, Helsinki bus station, Eindhoven museum, a player garage), then a highway tunnel, a junction and a gas station. Look for a flat look (surfaces near a lamp lose their shadow side) or interiors that are too bright; log clean | Open |
+
+## Effect of T5 (generator report, 2026-12-01)
+- Better Flares writes a flat 0.1 as `ambient_color` strength on 624 of the 632 base-game light units that have
+  one; the base game has 0.2 to 12 (0.5 on 316 units, 5 on 143). With `ambient` 0.5, 623 units in 101 files go to
+  half the base game's value (0.15 to 6); the one unit with a base value of 0.2 is already there. Hue and saturation
+  stay Better Flares'.
+- Raise against 1.1.0: x1.5 to x5 on 412 units (359 of them x1.5 or x2.5: the fill lights and template lamps),
+  x10 to x15 on 35, x25 on 143 (most street lamps and tunnels), x30 to x60 on 33 (junction lamps, the gas-station
+  lamp, `heigh10m`, ferry interiors). After it the ambient is under 0.4% of a lamp's own diffuse value and up to
+  7% on the weak `light.fill.*.weak.*` units.
+- Half, not the base game's own value, is the user's choice for this round: on this axis every unit stays below
+  the base game (0.5x). `ambient` 1.0 would close it.
+- Only `ambient_color` lines change. 124 unit files shipped as before, 111 lamp models byte-identical; neutral run
+  157 files identical to Better Flares.
 
 ## Effect of T4 (generator report, 2026-11-30)
 - 111 lamp models written (74 from base-game models, 37 from Better Flares copies, 5.7 MB): 211 flare locators on

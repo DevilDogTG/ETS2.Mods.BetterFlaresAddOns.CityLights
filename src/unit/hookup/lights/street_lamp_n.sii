@@ -3,7 +3,7 @@ SiiNunit
 light_source : street.lamp.n.3m
 {
 	setup: lumen_hue_saturation
-	ambient_color: (0.1, 40, 50)
+	ambient_color: (0.15, 40, 50)
 	diffuse_color: (1300, 50, 15)
 	specular_color: (1300, 50, 15)
 
@@ -23,7 +23,7 @@ light_source : street.lamp.n.3m
 light_source : street.lamp.n.4m
 {
 	setup: lumen_hue_saturation
-	ambient_color: (0.1, 40, 50)
+	ambient_color: (0.15, 40, 50)
 	diffuse_color: (1200, 50, 15)
 	specular_color: (1200, 50, 15)
 
@@ -43,7 +43,7 @@ light_source : street.lamp.n.4m
 light_source : street.lamp.n.5m
 {
 	setup: lumen_hue_saturation
-	ambient_color: (0.1, 40, 50)
+	ambient_color: (0.15, 40, 50)
 	diffuse_color: (2600, 50, 15)
 	specular_color: (2600, 50, 15)
 
@@ -63,7 +63,7 @@ light_source : street.lamp.n.5m
 light_source : street.lamp.n.6m
 {
 	setup: lumen_hue_saturation
-	ambient_color: (0.1, 40, 50)
+	ambient_color: (2.5, 40, 50)
 	diffuse_color: (1200, 50, 15)
 	specular_color: (1200, 50, 15)
 
@@ -83,7 +83,7 @@ light_source : street.lamp.n.6m
 light_source : street.lamp.n.7m
 {
 	setup: lumen_hue_saturation
-	ambient_color: (0.1, 40, 50)
+	ambient_color: (2.5, 40, 50)
 	diffuse_color: (5100, 50, 15)
 	specular_color: (5100, 50, 15)
 
@@ -103,7 +103,7 @@ light_source : street.lamp.n.7m
 light_source : street.lamp.n.7m.angled30
 {
 	setup: lumen_hue_saturation
-	ambient_color: (0.1, 40, 50)
+	ambient_color: (2.5, 40, 50)
 	diffuse_color: (3500, 50, 15)
 	specular_color: (3500, 50, 15)
 
@@ -123,7 +123,7 @@ light_source : street.lamp.n.7m.angled30
 light_source : street.lamp.n.8m
 {
 	setup: lumen_hue_saturation
-	ambient_color: (0.1, 40, 50)
+	ambient_color: (2.5, 40, 50)
 	diffuse_color: (5300, 50, 15)
 	specular_color: (5300, 50, 15)
 
@@ -143,7 +143,7 @@ light_source : street.lamp.n.8m
 light_source : street.lamp.n.9m
 {
 	setup: lumen_hue_saturation
-	ambient_color: (0.1, 40, 50)
+	ambient_color: (2.5, 40, 50)
 	diffuse_color: (8600, 50, 15)
 	specular_color: (8600, 50, 15)
 
@@ -163,7 +163,7 @@ light_source : street.lamp.n.9m
 light_source : street.lamp.n.10m 
 {
 	setup: lumen_hue_saturation
-	ambient_color: (0.1, 40, 50)
+	ambient_color: (0.5, 40, 50)
 	diffuse_color: (12000, 50, 15)
 	specular_color: (12000, 50, 15)
 
@@ -185,7 +185,7 @@ light_source : street.lamp.n.10m
 light_source : street.lamp.n.10m.angled15 
 {
 	setup: lumen_hue_saturation
-	ambient_color: (0.1, 40, 50)
+	ambient_color: (0.5, 40, 50)
 	diffuse_color: (8900, 50, 15)
 	specular_color: (8900, 50, 15)
 
@@ -207,7 +207,7 @@ light_source : street.lamp.n.10m.angled15
 light_source : street.lamp.n.10.5m 
 {
 	setup: lumen_hue_saturation
-	ambient_color: (0.1, 40, 50)
+	ambient_color: (0.5, 40, 50)
 	diffuse_color: (21000, 50, 15)
 	specular_color: (21000, 50, 15)
 
@@ -229,7 +229,7 @@ light_source : street.lamp.n.10.5m
 light_source : street.lamp.n.11m 
 {
 	setup: lumen_hue_saturation
-	ambient_color: (0.1, 40, 50)
+	ambient_color: (0.5, 40, 50)
 	diffuse_color: (10800, 50, 15)
 	specular_color: (10800, 50, 15)
 
@@ -249,7 +249,7 @@ light_source : street.lamp.n.11m
 light_source : street.lamp.n.12m 
 {
 	setup: lumen_hue_saturation
-	ambient_color: (0.1, 40, 50)
+	ambient_color: (0.5, 40, 50)
 	diffuse_color: (21200, 50, 15)
 	specular_color: (21200, 50, 15)
 
@@ -269,7 +269,7 @@ light_source : street.lamp.n.12m
 light_source : street.lamp.n.13m
 {
 	setup: lumen_hue_saturation
-	ambient_color: (0.1, 40, 50)
+	ambient_color: (2.5, 40, 50)
 	diffuse_color: (15700, 50, 15)
 	specular_color: (15700, 50, 15)
 
@@ -289,7 +289,7 @@ light_source : street.lamp.n.13m
 light_source : street.lamp.n.14m
 {
 	setup: lumen_hue_saturation
-	ambient_color: (0.1, 40, 50)
+	ambient_color: (2.5, 40, 50)
 	diffuse_color: (12100, 50, 15)
 	specular_color: (12100, 50, 15)
 
@@ -309,7 +309,7 @@ light_source : street.lamp.n.14m
 light_source : street.lamp.n.15m 
 {
 	setup: lumen_hue_saturation
-	ambient_color: (0.1, 40, 50)
+	ambient_color: (1, 40, 50)
 	diffuse_color: (24300, 50, 15)
 	specular_color: (24300, 50, 15)
 
@@ -330,7 +330,7 @@ light_source : street.lamp.n.15m
 light_source : street.lamp.n.17m
 {
 	setup: lumen_hue_saturation
-	ambient_color: (0.1, 40, 50)
+	ambient_color: (2.5, 40, 50)
 	diffuse_color: (36400, 50, 15)
 	specular_color: (36400, 50, 15)
 
@@ -350,7 +350,7 @@ light_source : street.lamp.n.17m
 light_source : street.lamp.n.20m
 {
 	setup: lumen_hue_saturation
-	ambient_color: (0.1, 40, 50)
+	ambient_color: (2.5, 40, 50)
 	diffuse_color: (48800, 50, 15)
 	specular_color: (48800, 50, 15)
 
@@ -370,7 +370,7 @@ light_source : street.lamp.n.20m
 light_source : street.lamp.n.20m.angled
 {
 	setup: lumen_hue_saturation
-	ambient_color: (0.1, 40, 50)
+	ambient_color: (2.5, 40, 50)
 	diffuse_color: (22900, 50, 15)
 	specular_color: (22900, 50, 15)
 

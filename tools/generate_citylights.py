@@ -57,7 +57,8 @@ BF_PACKS = (BF_ROOT / "bf_base_v4.9.1", BF_CL)
 # --- Levers (log every test build in docs/tuning.md) ----------------------------------------------------
 # intensity  diffuse_color / specular_color first component := max(BF, intensity x base game).
 #            1.0 = base-game brightness; BF's lights that are already brighter stay BF's. None = BF's values.
-# ambient    ambient_color first component, same rule. None = BF's (BF keeps ambient at ~0.1 x base).
+# ambient    ambient_color first component, same rule. None = BF's (a flat 0.1 on every light; the base game has
+#            0.2 to 12). 0.5 = half the base game's (round T5); 1.0 would be the base game's own.
 # restore    re-add the units BF's pre-1.62 copies drop.
 # env        BF sprites on base env flares BF leaves vanilla (module `env`).
 # reach      range / cut_range := max(BF, base game): no light reaches less far than in the base game.
@@ -65,7 +66,7 @@ BF_PACKS = (BF_ROOT / "bf_base_v4.9.1", BF_CL)
 #            which dims the pool away from the lamp's axis at equal intensity.
 # lamps      patched lamp models: a flare on lamps that have none, and no lamp variant darker than the
 #            base model (module `lamp_models`).
-LEVERS = dict(intensity=1.0, ambient=None, restore=True, env=True, reach=True, cone=True, lamps=True)
+LEVERS = dict(intensity=1.0, ambient=0.5, restore=True, env=True, reach=True, cone=True, lamps=True)
 NEUTRAL = dict(intensity=None, ambient=None, restore=False, env=False, reach=False, cone=False, lamps=False)
 # ---------------------------------------------------------------------------------------------------------
 
