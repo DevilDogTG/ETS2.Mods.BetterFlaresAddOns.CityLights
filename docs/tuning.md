@@ -29,6 +29,19 @@ values (dev.3, all three rounds passed).
 - Only `ambient_color` lines change. 124 unit files shipped as before, 111 lamp models byte-identical; neutral run
   157 files identical to Better Flares.
 
+## Added to 1.2.0 after T5: flare in the light's colour (2026-12-01)
+- Not a lever and not part of round T5. Seen in the T4 spot run (Berlin, `goto 10676.5;-9.5;-10162.6`): double
+  lanterns with white light and yellow flares.
+- Generator report: 3 flare locators re-hooked in 2 models. `model2/lamp/lamp_small_02_gr.pmg` (new in the mod,
+  from the base model; 208 placements): `flare.street.lamp.y` -> `.n` twice on the part of variant `white`.
+  `model/lamp/tollgate_lamp_no_light.pmg` (67 placements): `flare.street.lamp.n` -> `.y`, beside the yellow light
+  the parity pass added in 1.1.0. 112 lamp models shipped; the other 110 and all 124 unit files are byte-identical.
+- Known and not fixed: `model2/lamp/lamp_small_03_gr.pmg` (679 placements, both variants together). Its one
+  flare, `flare.street.lamp.y`, sits on a part both variants show, so variant `default` (white light) has a
+  yellow flare. Re-hooking cannot fix a shared part; it needs the flare moved to the variant's own part.
+- To check in game (not done yet): Berlin as above (white flares), a toll-gate lamp `goto 28673;78;8747` (yellow
+  flare).
+
 ## Effect of T4 (generator report, 2026-11-30)
 - 111 lamp models written (74 from base-game models, 37 from Better Flares copies, 5.7 MB): 211 flare locators on
   160 bare variants (107 `flare.street.lamp.y`, 104 `.n`); 26 variants in 16 model files (one LOD file included) raised to
