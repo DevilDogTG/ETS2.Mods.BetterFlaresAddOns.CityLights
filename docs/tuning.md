@@ -45,7 +45,8 @@ fix below; **1.1.0** shipped the T4 values (dev.1); **1.0.0** shipped the T3 val
   all 427 lamp models, per part and per variant: 0 flares of a colour their lights do not have (was 2 parts and
   1 more variant).
 - Not checked in the game before release. To look at: Berlin as above (white flares), a toll-gate lamp
-  `goto 28673;78;8747` (yellow flare), and a `lamp_small_03_gr` lantern in Greece (white light, white flare).
+  `goto 28673;78;8747` (yellow flare), and `lamp_small_03_gr` lanterns in Greece, `goto 77639;4;76653` (34 within
+  300 m; a white light must show a white flare, a yellow light a yellow one).
 
 ## Effect of T4 (generator report, 2026-11-30)
 - 111 lamp models written (74 from base-game models, 37 from Better Flares copies, 5.7 MB): 211 flare locators on

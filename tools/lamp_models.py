@@ -145,6 +145,8 @@ def without_locators(model: pmg.Pmg, drop: set[int]) -> bytes:
         if count:
             raw[3] = sum(1 for i in range(first, first + count) if i not in drop)
             raw[4] = sum(1 for i in keep if i < first)                # an emptied part keeps its place in the order
+        else:
+            raw[4] = min(first, len(keep))                            # a part that never had one: stay inside the table
         parts.append(raw)
     return model._write([model._raw_locators[i] for i in keep], [model.locators[i].hookup for i in keep], parts)
 
@@ -302,18 +304,21 @@ def flare_unit(model: Model, units: dict[str, Unit], letter: str, suffix: str) -
 
 
 def colour_pass(model: Model, units: dict[str, Unit], report: Counter, notes: list[str]) -> None:
-    """A street-lamp flare takes the colour of its light. What neither stage can settle is left to the check."""
+    """A street-lamp flare takes the colour of its light. Both stages act only where the answer is unambiguous;
+    everything else is left as it is, and the checks at the end of `generate` then stop the run."""
+    colours = {v: variant_colours(model, units, v) for v in model.variants}   # lights only: the stages do not change it
     # stage 1: flare and light on the same part
     for pi, e, m, letters in flare_mismatches(model, units):
         if len(letters) != 1:
             continue
+        if any(m.group(1) in colours[v] for v in model.variants if pi in model.parts_of(v)):
+            continue                                                 # a light of the flare's colour sits on another part: whose flare is it?
         old = name_of(e["hookup"])
         new = flare_unit(model, units, next(iter(letters)), m.group(2))
         e["hookup"] = new + e["hookup"][len(old):]
         report["lamp flares set to their light's colour"] += 1
         notes.append(f"flare colour {old} -> {new}: {model.rel} part {model.part_names[pi]}")
     # stage 2: the light sits on another part of the variant; the flare's part may be shared by variants
-    colours = {v: variant_colours(model, units, v) for v in model.variants}
     for pi, part in enumerate(model.parts):
         users = [v for v in model.variants if pi in model.parts_of(v)]
         lit = [v for v in users if colours[v]]
@@ -321,8 +326,8 @@ def colour_pass(model: Model, units: dict[str, Unit], report: Counter, notes: li
             m = STREET_FLARE_RE.match(name_of(e["hookup"])) if e["hookup"] and not e["removed"] and not e["added"] else None
             if not m or all(m.group(1) in colours[v] for v in lit):
                 continue
-            if any(len(colours[v]) != 1 for v in lit):
-                continue
+            if len(lit) != len(users) or any(len(colours[v]) != 1 for v in lit):
+                continue                                             # a variant with no coloured light, or with two colours
             wanted = {v: next(iter(colours[v])) for v in lit}
             old, params = name_of(e["hookup"]), e["hookup"][len(name_of(e["hookup"])):]
             if len(set(wanted.values())) == 1:                       # one colour for every variant: re-hook
@@ -331,13 +336,14 @@ def colour_pass(model: Model, units: dict[str, Unit], report: Counter, notes: li
                 report["lamp flares set to their light's colour"] += 1
                 notes.append(f"flare colour {old} -> {new}: {model.rel} part {model.part_names[pi]}")
                 continue
-            if len(lit) != len(users):
-                continue                                             # a variant without a coloured light would lose its flare
+            # different colours: move. A target part must hold the variant's light and be shown only by variants
+            # that show the shared part too and have that colour - any other variant would gain a flare. A variant
+            # that ends up with two flares on one spot is caught by `doubled`, which stops the run.
             targets: dict[int, str] = {}                             # part -> colour letter
             for v in lit:
                 c = wanted[v]
                 own = [q for q in sorted(colours[v][c])
-                       if all(set(colours[w]) == {c} for w in model.variants if q in model.parts_of(w))]
+                       if all(w in users and set(colours[w]) == {c} for w in model.variants if q in model.parts_of(w))]
                 if not own:
                     targets = {}
                     break
@@ -400,7 +406,8 @@ def flare_pass(model: Model, units: dict[str, Unit], report: Counter, notes: lis
 
 
 def check_written(model: Model, data: bytes, units: dict[str, Unit]) -> None:
-    """The patched file must parse, keep the geometry and every original locator, and add only defined hookups."""
+    """The patched file must parse, keep the geometry and every original locator the passes did not remove, give
+    each part its own range of the locator table, and add only defined hookups."""
     new = pmg.Pmg(data, model.rel)
     if new.geometry_fingerprint() != model.pmg.geometry_fingerprint():
         raise ValueError(f"{model.rel}: geometry changed while patching")
@@ -413,6 +420,12 @@ def check_written(model: Model, data: bytes, units: dict[str, Unit]) -> None:
         raise ValueError(f"{model.rel}: {len(new.locators)} locators written, {len(planned)} planned")
     if [p[0] for p in new.parts] != model.part_names:
         raise ValueError(f"{model.rel}: parts changed while patching")
+    spans = sorted((first, first + count) for _name, _, _, count, first in new.parts if count)
+    if (sum(b - a for a, b in spans) != len(new.locators) or any(a < 0 or b > len(new.locators) for a, b in spans)
+            or any(spans[i][1] > spans[i + 1][0] for i in range(len(spans) - 1))):
+        raise ValueError(f"{model.rel}: part ranges overlap or do not cover the locator table: {spans}")
+    if [len(part) - sum(e["removed"] for e in part) for part in model.parts] != [p[3] for p in new.parts]:
+        raise ValueError(f"{model.rel}: locator counts per part differ from the plan")
     for name, part in zip(model.part_names, model.parts):
         want = Counter(e["hookup"] for e in part if not e["removed"])
         have = Counter(loc.hookup for loc in new.part_locators().get(name, []))
