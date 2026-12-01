@@ -5,7 +5,7 @@ Flares look (flare sprites, colour shift, beam shape) but light the world about 
 lights City Lights drops on game 1.62 come back, and environment lights Better Flares never touches get the same
 style.
 
-**Status: `1.2.0-dev.1`** (1.1.0 + ambient light at half the base game's; test build, [T5](docs/tuning.md)). ETS2 1.62 only, Better Flares Base 4.9.1 + City Lights 4.9. An ATS twin
+**Status: `1.2.0`** (1.1.0 + ambient light at half the base game's). ETS2 1.62 only, Better Flares Base 4.9.1 + City Lights 4.9. An ATS twin
 repo comes later.
 
 ## Load order
@@ -36,10 +36,11 @@ Top = highest priority in Mod Manager:
 - **Never darker than the base game (1.1.0):** `range`, `cut_range` and the cone angles are never below the base
   game's, and 14 lamp models whose Better Flares copy lost a light (or points at a unit no file defines) are
   brought back to the base model's total. Brighter than the base game is left alone.
-- **Ambient light (1.2.0, in test):** Better Flares writes a flat 0.1 as the `ambient_color` strength of every
+- **Ambient light (1.2.0):** Better Flares writes a flat 0.1 as the `ambient_color` strength of every
   environment light; the base game has 0.2 to 12. This mod raises it to half the base game's value on 623 units
-  (hue and saturation stay Better Flares'). Half, not the full base value, is the user's choice for round T5, so
-  on this one axis the lights stay below the base game.
+  (hue and saturation stay Better Flares'). Half, not the full base value, is a choice
+  ([ADR-0004](docs/adr/ADR-0004-ambient-at-half-the-base-game.md)), so on this one axis the lights stay below the
+  base game.
 - **Untouched environment flares:** photographers' camera flashes (crowd movers), plane / obstruction lights and green lamps get the
   sprite Better Flares uses for the same vanilla sprite elsewhere ([ADR-0002](docs/adr/ADR-0002-env-flares-and-bf-base-restore.md)).
   Blue beacons and the yellow garage lamp have no Better Flares sprite and stay vanilla; the untouched
@@ -53,7 +54,8 @@ interior / plate lights.
 ## How it works
 The `src/unit/` and `src/model*/` files are **generated, not hand-edited**, from the extracted base game 1.62 and Better Flares 4.9.1,
 so a game or Better Flares update is a regenerate, not a re-edit. Design: [ADR-0001](docs/adr/ADR-0001-generated-city-lights-files.md),
-[ADR-0003](docs/adr/ADR-0003-generated-lamp-models-and-vanilla-floors.md).
+[ADR-0003](docs/adr/ADR-0003-generated-lamp-models-and-vanilla-floors.md),
+[ADR-0004](docs/adr/ADR-0004-ambient-at-half-the-base-game.md).
 
 `tools/generate_citylights.py` takes each City Lights file at a base-game path and
 - keeps every Better Flares unit's own block, raising only `diffuse_color` / `specular_color` intensity to
