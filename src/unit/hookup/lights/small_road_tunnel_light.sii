@@ -3,7 +3,7 @@ SiiNunit
 light_source : small.road.t.light
 {
 	setup: lux_hue_saturation
-	ambient_color: (0.1, 220, 40)
+	ambient_color: (0.5, 220, 40)
 	diffuse_color: (40, 210, 20)
 
 	type: point

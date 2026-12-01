@@ -24,7 +24,7 @@ light_source : omni.n.10m
 light_source : omni.n.15m
 {
 	setup: lux_hue_saturation
-	ambient_color: (0.1, 40, 50)
+	ambient_color: (0.5, 40, 50)
 	diffuse_color: (20, 50, 15)
 
 	type: point
@@ -34,7 +34,7 @@ light_source : omni.n.15m
 light_source : omni.n.20m
 {
 	setup: lux_hue_saturation
-	ambient_color: (0.1, 40, 50)
+	ambient_color: (0.5, 40, 50)
 	diffuse_color: (27, 50, 15)
 
 	type: point
@@ -54,7 +54,7 @@ light_source : omni.n.25m #istambul test
 light_source : omni.n.50m
 {
 	setup: lux_hue_saturation
-	ambient_color: (0.1, 40, 50)
+	ambient_color: (0.5, 40, 50)
 	diffuse_color: (20, 50, 15)
 
 	type: point

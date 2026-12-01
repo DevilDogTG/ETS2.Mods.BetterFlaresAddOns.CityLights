@@ -3,7 +3,7 @@ SiiNunit
 light_source : arlberg.tunnel.light
 {
 	setup: lumen_hue_saturation
-	ambient_color: (0.1, 220, 40)
+	ambient_color: (2.5, 220, 40)
 	diffuse_color: (3000, 210, 20)
 	specular_color: (3000, 210, 20)
 

@@ -14,7 +14,7 @@ light_source : omni.b.10m
 light_source : omni.b.15m
 {
 	setup: lux_hue_saturation
-	ambient_color: (0.1, 220, 40)
+	ambient_color: (0.5, 220, 40)
 	diffuse_color: (20, 210, 20)
 	
 	type: point
@@ -34,7 +34,7 @@ light_source : omni.b.20m
 light_source : omni.b.25m
 {
 	setup: lux_hue_saturation
-	ambient_color: (0.1, 220, 40)
+	ambient_color: (0.5, 220, 40)
 	diffuse_color: (20, 210, 20)
 
 	type: point
@@ -44,7 +44,7 @@ light_source : omni.b.25m
 light_source : omni.b.50m
 {
 	setup: lux_hue_saturation
-	ambient_color: (0.1, 220, 40)
+	ambient_color: (0.5, 220, 40)
 	diffuse_color: (20, 210, 20)
 
 	type: point

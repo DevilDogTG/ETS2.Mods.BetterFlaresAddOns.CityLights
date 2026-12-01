@@ -3,7 +3,7 @@ SiiNunit
 light_source : light.spot.b.fadelong.5m.deg90
 {
 	setup: lumen_hue_saturation
-	ambient_color: (0.1, 220, 40)
+	ambient_color: (0.25, 220, 40)
 	diffuse_color: (60, 210, 20)
 	specular_color: (60, 210, 20)
 
@@ -16,7 +16,7 @@ light_source : light.spot.b.fadelong.5m.deg90
 light_source : light.spot.b.fadelong.10m.deg90
 {
 	setup: lumen_hue_saturation
-	ambient_color: (0.1, 220, 40)
+	ambient_color: (0.25, 220, 40)
 	diffuse_color: (300, 210, 20)
 	specular_color: (300, 210, 20)
 
@@ -29,7 +29,7 @@ light_source : light.spot.b.fadelong.10m.deg90
 light_source : light.spot.b.fadelong.15m.deg90
 {
 	setup: lumen_hue_saturation
-	ambient_color: (0.1, 220, 40)
+	ambient_color: (0.25, 220, 40)
 	diffuse_color: (800, 210, 20)
 	specular_color: (800, 210, 20)
 
@@ -42,7 +42,7 @@ light_source : light.spot.b.fadelong.15m.deg90
 light_source : light.spot.b.fadelong.30m.deg90
 {
 	setup: lumen_hue_saturation
-	ambient_color: (0.1, 220, 40)
+	ambient_color: (0.25, 220, 40)
 	diffuse_color: (3200, 210, 20)
 	specular_color: (3200, 210, 20)
 
@@ -55,7 +55,7 @@ light_source : light.spot.b.fadelong.30m.deg90
 light_source : light.spot.b.fadelong.50m.deg90
 {
 	setup: lumen_hue_saturation
-	ambient_color: (0.1, 220, 40)
+	ambient_color: (0.25, 220, 40)
 	diffuse_color: (8000, 210, 20)
 	specular_color: (8000, 210, 20)
 

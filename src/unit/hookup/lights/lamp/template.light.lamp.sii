@@ -3,7 +3,7 @@ SiiNunit
 light_source : template.light.lamp.b.normal.fadelong.deg90
 {
 	setup: lumen_hue_saturation
-	ambient_color: (0.1, 220, 40)
+	ambient_color: (0.25, 220, 40)
 	diffuse_color: (3200, 210, 20)
 	specular_color: (3200, 210, 20)
 	
@@ -18,7 +18,7 @@ light_source : template.light.lamp.b.normal.fadelong.deg90
 light_source : template.light.lamp.n.normal.fadelong.deg90
 {
 	setup: lumen_hue_saturation
-	ambient_color: (0.1, 40, 50)
+	ambient_color: (0.25, 40, 50)
 	diffuse_color: (3200, 50, 15)
 	specular_color: (3200, 50, 15)
 	
@@ -33,7 +33,7 @@ light_source : template.light.lamp.n.normal.fadelong.deg90
 light_source : template.light.lamp.y.normal.fadelong.deg90
 {
 	setup: lumen_hue_saturation
-	ambient_color: (0.1, 34, 90)
+	ambient_color: (0.25, 34, 90)
 	diffuse_color: (1600, 36, 82)
 	specular_color: (1600, 36, 82)
 	
@@ -48,7 +48,7 @@ light_source : template.light.lamp.y.normal.fadelong.deg90
 light_source : template.light.lamp.b.normal.fadelong.deg130
 {
 	setup: lumen_hue_saturation
-	ambient_color: (0.1, 220, 40)
+	ambient_color: (0.25, 220, 40)
 	diffuse_color: (6500, 210, 20)
 	specular_color: (6500, 210, 20)
 	
@@ -63,7 +63,7 @@ light_source : template.light.lamp.b.normal.fadelong.deg130
 light_source : template.light.lamp.n.normal.fadelong.deg130
 {
 	setup: lumen_hue_saturation
-	ambient_color: (0.1, 40, 50)
+	ambient_color: (0.25, 40, 50)
 	diffuse_color: (6500, 50, 15)
 	specular_color: (6500, 50, 15)
 	
@@ -78,7 +78,7 @@ light_source : template.light.lamp.n.normal.fadelong.deg130
 light_source : template.light.lamp.y.normal.fadelong.deg130
 {
 	setup: lumen_hue_saturation
-	ambient_color: (0.1, 34, 90)
+	ambient_color: (0.25, 34, 90)
 	diffuse_color: (6500, 36, 82)
 	specular_color: (6500, 36, 82)
 	
@@ -93,7 +93,7 @@ light_source : template.light.lamp.y.normal.fadelong.deg130
 light_source : template.light.lamp.b.strong.fadelong.deg90
 {
 	setup: lumen_hue_saturation
-	ambient_color: (0.1, 220, 40)
+	ambient_color: (0.25, 220, 40)
 	diffuse_color: (4200, 210, 20)
 	specular_color: (4200, 210, 20)
 	
@@ -108,7 +108,7 @@ light_source : template.light.lamp.b.strong.fadelong.deg90
 light_source : template.light.lamp.n.strong.fadelong.deg90
 {
 	setup: lumen_hue_saturation
-	ambient_color: (0.1, 40, 50)
+	ambient_color: (0.25, 40, 50)
 	diffuse_color: (4200, 50, 15)
 	specular_color: (4200, 50, 15)
 	
@@ -123,7 +123,7 @@ light_source : template.light.lamp.n.strong.fadelong.deg90
 light_source : template.light.lamp.y.strong.fadelong.deg90
 {
 	setup: lumen_hue_saturation
-	ambient_color: (0.1, 34, 90)
+	ambient_color: (0.25, 34, 90)
 	diffuse_color: (4200, 36, 82)
 	specular_color: (4200, 36, 82)
 	
@@ -138,7 +138,7 @@ light_source : template.light.lamp.y.strong.fadelong.deg90
 light_source : template.light.lamp.b.strong.fadelong.deg130
 {
 	setup: lumen_hue_saturation
-	ambient_color: (0.1, 220, 40)
+	ambient_color: (0.25, 220, 40)
 	diffuse_color: (8300, 210, 20)
 	specular_color: (8300, 210, 20)
 	
@@ -153,7 +153,7 @@ light_source : template.light.lamp.b.strong.fadelong.deg130
 light_source : template.light.lamp.n.strong.fadelong.deg130
 {
 	setup: lumen_hue_saturation
-	ambient_color: (0.1, 40, 50)
+	ambient_color: (0.25, 40, 50)
 	diffuse_color: (8300, 50, 15)
 	specular_color: (8300, 50, 15)
 	
@@ -168,7 +168,7 @@ light_source : template.light.lamp.n.strong.fadelong.deg130
 light_source : template.light.lamp.y.strong.fadelong.deg130
 {
 	setup: lumen_hue_saturation
-	ambient_color: (0.1, 34, 90)
+	ambient_color: (0.25, 34, 90)
 	diffuse_color: (8300, 36, 82)
 	specular_color: (8300, 36, 82)
 	
@@ -183,7 +183,7 @@ light_source : template.light.lamp.y.strong.fadelong.deg130
 light_source : template.light.lamp.b.weak.fadelong.deg90
 {
 	setup: lumen_hue_saturation
-	ambient_color: (0.1, 220, 40)
+	ambient_color: (0.25, 220, 40)
 	diffuse_color: (1900, 210, 20)
 	specular_color: (1900, 210, 20)
 	
@@ -198,7 +198,7 @@ light_source : template.light.lamp.b.weak.fadelong.deg90
 light_source : template.light.lamp.n.weak.fadelong.deg90
 {
 	setup: lumen_hue_saturation
-	ambient_color: (0.1, 40, 50)
+	ambient_color: (0.25, 40, 50)
 	diffuse_color: (1900, 50, 15)
 	specular_color: (1900, 50, 15)
 	
@@ -213,7 +213,7 @@ light_source : template.light.lamp.n.weak.fadelong.deg90
 light_source : template.light.lamp.y.weak.fadelong.deg90
 {
 	setup: lumen_hue_saturation
-	ambient_color: (0.1, 34, 90)
+	ambient_color: (0.25, 34, 90)
 	diffuse_color: (1900, 36, 82)
 	specular_color: (1900, 36, 82)
 	
@@ -228,7 +228,7 @@ light_source : template.light.lamp.y.weak.fadelong.deg90
 light_source : template.light.lamp.b.weak.fadelong.deg130
 {
 	setup: lumen_hue_saturation
-	ambient_color: (0.1, 220, 40)
+	ambient_color: (0.25, 220, 40)
 	diffuse_color: (3700, 210, 20)
 	specular_color: (3700, 210, 20)
 	
@@ -243,7 +243,7 @@ light_source : template.light.lamp.b.weak.fadelong.deg130
 light_source : template.light.lamp.n.weak.fadelong.deg130
 {
 	setup: lumen_hue_saturation
-	ambient_color: (0.1, 40, 50)
+	ambient_color: (0.25, 40, 50)
 	diffuse_color: (3700, 50, 15)
 	specular_color: (3700, 50, 15)
 	
@@ -258,7 +258,7 @@ light_source : template.light.lamp.n.weak.fadelong.deg130
 light_source : template.light.lamp.y.weak.fadelong.deg130
 {
 	setup: lumen_hue_saturation
-	ambient_color: (0.1, 34, 90)
+	ambient_color: (0.25, 34, 90)
 	diffuse_color: (3700, 36, 82)
 	specular_color: (3700, 36, 82)
 	
@@ -273,7 +273,7 @@ light_source : template.light.lamp.y.weak.fadelong.deg130
 light_source : template.light.lamp.b.normal.fadeshort.deg90
 {
 	setup: lumen_hue_saturation
-	ambient_color: (0.1, 220, 40)
+	ambient_color: (0.25, 220, 40)
 	diffuse_color: (3200, 210, 20)
 	specular_color: (3200, 210, 20)
 	
@@ -291,7 +291,7 @@ light_source : template.light.lamp.b.normal.fadeshort.deg90
 light_source : template.light.lamp.n.normal.fadeshort.deg90
 {
 	setup: lumen_hue_saturation
-	ambient_color: (0.1, 40, 50)
+	ambient_color: (0.25, 40, 50)
 	diffuse_color: (3200, 50, 15)
 	specular_color: (3200, 50, 15)
 	
@@ -309,7 +309,7 @@ light_source : template.light.lamp.n.normal.fadeshort.deg90
 light_source : template.light.lamp.y.normal.fadeshort.deg90
 {
 	setup: lumen_hue_saturation
-	ambient_color: (0.1, 34, 90)
+	ambient_color: (0.25, 34, 90)
 	diffuse_color: (3200, 36, 82)
 	specular_color: (3200, 36, 82)
 	
@@ -327,7 +327,7 @@ light_source : template.light.lamp.y.normal.fadeshort.deg90
 light_source : template.light.lamp.b.normal.fadeshort.deg130
 {
 	setup: lumen_hue_saturation
-	ambient_color: (0.1, 220, 40)
+	ambient_color: (0.25, 220, 40)
 	diffuse_color: (6500, 210, 20)
 	specular_color: (6500, 210, 20)
 	
@@ -345,7 +345,7 @@ light_source : template.light.lamp.b.normal.fadeshort.deg130
 light_source : template.light.lamp.n.normal.fadeshort.deg130
 {
 	setup: lumen_hue_saturation
-	ambient_color: (0.1, 40, 50)
+	ambient_color: (0.25, 40, 50)
 	diffuse_color: (6500, 50, 15)
 	specular_color: (6500, 50, 15)
 	
@@ -363,7 +363,7 @@ light_source : template.light.lamp.n.normal.fadeshort.deg130
 light_source : template.light.lamp.y.normal.fadeshort.deg130
 {
 	setup: lumen_hue_saturation
-	ambient_color: (0.1, 34, 90)
+	ambient_color: (0.25, 34, 90)
 	diffuse_color: (6500, 36, 82)
 	specular_color: (6500, 36, 82)
 	
@@ -381,7 +381,7 @@ light_source : template.light.lamp.y.normal.fadeshort.deg130
 light_source : template.light.lamp.b.strong.fadeshort.deg90
 {
 	setup: lumen_hue_saturation
-	ambient_color: (0.1, 220, 40)
+	ambient_color: (0.25, 220, 40)
 	diffuse_color: (4200, 210, 20)
 	specular_color: (4200, 210, 20)
 	
@@ -399,7 +399,7 @@ light_source : template.light.lamp.b.strong.fadeshort.deg90
 light_source : template.light.lamp.n.strong.fadeshort.deg90
 {
 	setup: lumen_hue_saturation
-	ambient_color: (0.1, 40, 50)
+	ambient_color: (0.25, 40, 50)
 	diffuse_color: (4200, 50, 15)
 	specular_color: (4200, 50, 15)
 	
@@ -417,7 +417,7 @@ light_source : template.light.lamp.n.strong.fadeshort.deg90
 light_source : template.light.lamp.y.strong.fadeshort.deg90
 {
 	setup: lumen_hue_saturation
-	ambient_color: (0.1, 34, 90)
+	ambient_color: (0.25, 34, 90)
 	diffuse_color: (4200, 36, 82)
 	specular_color: (4200, 36, 82)
 	
@@ -435,7 +435,7 @@ light_source : template.light.lamp.y.strong.fadeshort.deg90
 light_source : template.light.lamp.b.strong.fadeshort.deg130
 {
 	setup: lumen_hue_saturation
-	ambient_color: (0.1, 220, 40)
+	ambient_color: (0.25, 220, 40)
 	diffuse_color: (8300, 210, 20)
 	specular_color: (8300, 210, 20)
 	
@@ -453,7 +453,7 @@ light_source : template.light.lamp.b.strong.fadeshort.deg130
 light_source : template.light.lamp.n.strong.fadeshort.deg130
 {
 	setup: lumen_hue_saturation
-	ambient_color: (0.1, 40, 50)
+	ambient_color: (0.25, 40, 50)
 	diffuse_color: (8300, 50, 15)
 	specular_color: (8300, 50, 15)
 	
@@ -471,7 +471,7 @@ light_source : template.light.lamp.n.strong.fadeshort.deg130
 light_source : template.light.lamp.y.strong.fadeshort.deg130
 {
 	setup: lumen_hue_saturation
-	ambient_color: (0.1, 34, 90)
+	ambient_color: (0.25, 34, 90)
 	diffuse_color: (8300, 36, 82)
 	specular_color: (8300, 36, 82)
 	
@@ -489,7 +489,7 @@ light_source : template.light.lamp.y.strong.fadeshort.deg130
 light_source : template.light.lamp.b.weak.fadeshort.deg90
 {
 	setup: lumen_hue_saturation
-	ambient_color: (0.1, 220, 40)
+	ambient_color: (0.25, 220, 40)
 	diffuse_color: (1900, 210, 20)
 	specular_color: (1900, 210, 20)
 	
@@ -507,7 +507,7 @@ light_source : template.light.lamp.b.weak.fadeshort.deg90
 light_source : template.light.lamp.n.weak.fadeshort.deg90
 {
 	setup: lumen_hue_saturation
-	ambient_color: (0.1, 40, 50)
+	ambient_color: (0.25, 40, 50)
 	diffuse_color: (1900, 50, 15)
 	specular_color: (1900, 50, 15)
 	
@@ -525,7 +525,7 @@ light_source : template.light.lamp.n.weak.fadeshort.deg90
 light_source : template.light.lamp.y.weak.fadeshort.deg90
 {
 	setup: lumen_hue_saturation
-	ambient_color: (0.1, 34, 90)
+	ambient_color: (0.25, 34, 90)
 	diffuse_color: (1900, 36, 82)
 	specular_color: (1900, 36, 82)
 	
@@ -543,7 +543,7 @@ light_source : template.light.lamp.y.weak.fadeshort.deg90
 light_source : template.light.lamp.b.weak.fadeshort.deg130
 {
 	setup: lumen_hue_saturation
-	ambient_color: (0.1, 220, 40)
+	ambient_color: (0.25, 220, 40)
 	diffuse_color: (3700, 210, 20)
 	specular_color: (3700, 210, 20)
 	
@@ -561,7 +561,7 @@ light_source : template.light.lamp.b.weak.fadeshort.deg130
 light_source : template.light.lamp.n.weak.fadeshort.deg130
 {
 	setup: lumen_hue_saturation
-	ambient_color: (0.1, 40, 50)
+	ambient_color: (0.25, 40, 50)
 	diffuse_color: (3700, 50, 15)
 	specular_color: (3700, 50, 15)
 	
@@ -579,7 +579,7 @@ light_source : template.light.lamp.n.weak.fadeshort.deg130
 light_source : template.light.lamp.y.weak.fadeshort.deg130
 {
 	setup: lumen_hue_saturation
-	ambient_color: (0.1, 34, 90)
+	ambient_color: (0.25, 34, 90)
 	diffuse_color: (3700, 36, 82)
 	specular_color: (3700, 36, 82)
 	
@@ -597,7 +597,7 @@ light_source : template.light.lamp.y.weak.fadeshort.deg130
 light_source : template.light.lamp.n.normal.fadelong.deg130.always
 {
 	setup: lumen_hue_saturation
-	ambient_color: (0.1, 40, 50)
+	ambient_color: (0.25, 40, 50)
 	diffuse_color: (6500, 50, 15)
 	specular_color: (6500, 50, 15)
 	
@@ -613,7 +613,7 @@ light_source : template.light.lamp.n.normal.fadelong.deg130.always
 light_source : template.light.lamp.n.weak.fadelong.deg130.always
 {
 	setup: lumen_hue_saturation
-	ambient_color: (0.1, 40, 50)
+	ambient_color: (0.25, 40, 50)
 	diffuse_color: (3700, 50, 15)
 	specular_color: (3700, 50, 15)
 	
@@ -629,7 +629,7 @@ light_source : template.light.lamp.n.weak.fadelong.deg130.always
 light_source : template.light.lamp.n.normal.fadeshort.deg130.always
 {
 	setup: lumen_hue_saturation
-	ambient_color: (0.1, 40, 50)
+	ambient_color: (0.25, 40, 50)
 	diffuse_color: (6500, 50, 15)
 	specular_color: (6500, 50, 15)
 	
@@ -648,7 +648,7 @@ light_source : template.light.lamp.n.normal.fadeshort.deg130.always
 light_source : template.light.lamp.n.weak.fadeshort.deg130.always
 {
 	setup: lumen_hue_saturation
-	ambient_color: (0.1, 40, 50)
+	ambient_color: (0.25, 40, 50)
 	diffuse_color: (3700, 50, 15)
 	specular_color: (3700, 50, 15)
 	

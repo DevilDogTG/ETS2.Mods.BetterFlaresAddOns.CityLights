@@ -3,7 +3,7 @@ SiiNunit
 light_source : heigh6m.no.flare
 {
 	setup: lumen_hue_saturation
-	ambient_color: (0.1, 40, 50)
+	ambient_color: (2.5, 40, 50)
 	diffuse_color: (1200, 50, 15)
 	specular_color: (1200, 50, 15)
 
